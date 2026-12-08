@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b",
-    "images": "node scripts/images.mjs"
+    "images": "node scripts/images.mjs",
+    "test": "node --test tests/apps-script.test.mjs",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e.test.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.1",
@@ -17,9 +19,11 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.4",
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^6.3.1",
+    "playwright-core": "^1.65.2",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",

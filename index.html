@@ -4,19 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#F7F3EC" />
-    <title>The Wedding of Raka &amp; Nadia</title>
+    <!-- %SITE_*% placeholders are filled from src/content.ts by the site-meta plugin in vite.config.ts. -->
+    <title>%SITE_TITLE%</title>
     <!-- Private invitation: keep it out of search results (link previews still work). -->
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="description" content="Dengan penuh syukur, kami mengundang Anda untuk hadir di hari bahagia kami." />
+    <meta name="description" content="%SITE_DESCRIPTION%" />
 
     <!-- Open Graph (WhatsApp preview). Static on purpose: WhatsApp does not run JavaScript.
-         Bump ?v= on the image URL whenever og.jpg changes to break WhatsApp's cache. -->
+         og:image must be an absolute URL; its ?v= hash changes whenever og.jpg changes. -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="The Wedding of Raka &amp; Nadia" />
-    <meta property="og:description" content="Sabtu, 15 Mei 2027 · Kami mengundang Anda untuk hadir di hari bahagia kami." />
-    <meta property="og:image" content="/og.jpg?v=1" />
+    <meta property="og:title" content="%SITE_TITLE%" />
+    <meta property="og:description" content="%SITE_OG_DESCRIPTION%" />
+    <meta property="og:image" content="%SITE_OG_IMAGE%" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="%SITE_TITLE%" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
