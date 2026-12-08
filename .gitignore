@@ -37,3 +37,4 @@ Thumbs.db
 # Original (full-size) photos: run `npm run images` to generate the optimized files in public/images
 assets/photos/**
 !assets/photos/README.md
+!assets/photos/CREDITS.md
