@@ -117,26 +117,32 @@ export function Rsvp({ index, slug, guest, guestLoading, guestFailed, onRetryGue
     setEditing(true);
   };
 
+  const retryNotice = (
+    <div className="border-l-2 border-danger pl-5" role="alert">
+      <p className="text-[0.9375rem] leading-relaxed text-ink-muted">
+        Data undangan belum berhasil dimuat. Periksa koneksi internet kamu, lalu coba lagi.
+      </p>
+      <button type="button" onClick={onRetryGuest} disabled={guestLoading} className="link-underline mt-2 min-h-11 text-sm">
+        Coba lagi
+      </button>
+    </div>
+  );
+
   let body;
-  if (!canRsvp && guestFailed) {
-    body = (
-      <div className="border-l-2 border-danger pl-5" role="alert">
-        <p className="text-[0.9375rem] leading-relaxed text-ink-muted">
-          Data undangan belum berhasil dimuat. Periksa koneksi internet kamu, lalu coba lagi.
-        </p>
-        <button type="button" onClick={onRetryGuest} disabled={guestLoading} className="link-underline mt-2 min-h-11 text-sm">
-          {guestLoading ? "Memuat…" : "Coba lagi"}
-        </button>
-      </div>
-    );
-  } else if (!canRsvp && guestLoading) {
+  if (slug && guestLoading && !guest) {
+    // Wait for a personal link to resolve, so a returning guest sees their status rather than an empty form.
     body = <p className="text-sm text-ink-muted">Memuat data undangan…</p>;
+  } else if (!canRsvp && guestFailed) {
+    body = retryNotice;
   } else if (!canRsvp) {
     body = <p className="border-l-2 border-accent pl-5 text-[0.9375rem] leading-relaxed text-ink-muted">{content.rsvp.unregisteredNotice}</p>;
   } else if (lastStatus && !editing) {
     body = <StatusCard status={lastStatus} onEdit={startEditing} />;
   } else {
     body = (
+      <>
+      {/* Personal link that failed to load: the guest can still RSVP, but offer to load their details. */}
+      {guestFailed && <div className="mb-10">{retryNotice}</div>}
       <form onSubmit={submit} noValidate className="space-y-9">
         {/* Honeypot: hidden from people and assistive tech, bots tend to fill it. */}
         <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden>
@@ -277,6 +283,7 @@ export function Rsvp({ index, slug, guest, guestLoading, guestFailed, onRetryGue
           )}
         </div>
       </form>
+      </>
     );
   }
 

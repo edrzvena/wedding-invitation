@@ -160,9 +160,10 @@ export const content = {
     intro: "Bantu kami mempersiapkan hari bahagia dengan mengisi konfirmasi di bawah ini.",
     /**
      * Must match CONFIG.ALLOW_UNREGISTERED_RSVP in apps-script/Code.gs.
-     * false = only guests opening their personal link can RSVP.
+     * true = visitors without a personal link can RSVP with a typed name.
+     * false = only guests opening their personal link can RSVP (shows unregisteredNotice instead).
      */
-    allowUnregistered: false,
+    allowUnregistered: true,
     unregisteredNotice:
       "Konfirmasi kehadiran hanya dapat diisi melalui link undangan personal yang kami kirimkan.",
   },

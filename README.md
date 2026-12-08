@@ -76,7 +76,9 @@ Set the **tampil** cell of an `RSVP` row to `FALSE` to hide that wish. The wishe
 ### Spam protection
 
 - Honeypot field (`website`), 300-character wish limit, 30-second duplicate guard per slug, `LockService` on writes.
-- `CONFIG.ALLOW_UNREGISTERED_RSVP` (default `false`) controls whether visitors without a valid personal link may RSVP.
+- `CONFIG.ALLOW_UNREGISTERED_RSVP` (default `true`) lets visitors without a valid personal link RSVP with a
+  typed name; their rows have an empty `slug`. Set it to `false` (and `content.rsvp.allowUnregistered`) to
+  accept registered guests only.
 - User text is stored as plain-text cells, which blocks formula injection and stops Sheets from
   turning wishes like `1/2` into dates.
 

@@ -111,7 +111,7 @@ t("server-side duplicate guard surfaces a clear error", async () => {
   assert.match(await p.locator("#rsvp [role=status]").textContent(), /Berhalangan hadir/);
 });
 
-t("unknown slug: generic greeting and personal-link notice", async () => {
+t("unknown slug: generic greeting, visitor can still RSVP with a typed name", async () => {
   const p = await newPage();
   await p.goto(`${APP}/?to=orang-asing`, { waitUntil: "networkidle" });
   assert.equal((await p.locator('[aria-live="polite"]').first().textContent()).trim(), "Bapak/Ibu/Saudara/i");
@@ -119,20 +119,28 @@ t("unknown slug: generic greeting and personal-link notice", async () => {
   await p.waitForTimeout(1400);
   await p.locator("#rsvp").scrollIntoViewIfNeeded();
   await p.waitForTimeout(900);
-  assert.match(await p.locator("#rsvp").textContent(), /hanya dapat diisi melalui link undangan personal/);
+  const name = p.getByRole("textbox", { name: "Nama" });
+  assert.equal(await name.inputValue(), "");
+  await name.fill("Pak RT");
+  await p.getByText("Tidak hadir", { exact: true }).click();
+  await p.getByRole("button", { name: "Kirim konfirmasi" }).click();
+  await p.locator("#rsvp [role=status]").waitFor();
+  const row = gas.sheets.get("RSVP").data.at(-1);
+  assert.deepEqual([row[1], row[2], row[3], row[4]], ["", "Pak RT", "tidak", 0]);
 });
 
-t("API down: retry offered instead of the 'unregistered' notice, recovers on retry", async () => {
+t("API down: retry notice above a still-usable form, recovers on retry", async () => {
   mode = "down";
   const p = await newPage();
   await open(p, "?to=siti-rahma-keluarga");
   const alert = p.locator("#rsvp [role=alert]");
   assert.match(await alert.textContent(), /belum berhasil dimuat/);
+  assert.equal(await p.getByRole("textbox", { name: "Nama" }).inputValue(), "", "form still usable while offline");
   const wishesAlert = p.locator('section[aria-labelledby="wishes-title"] [role=alert]');
   assert.match(await wishesAlert.textContent(), /Tidak dapat terhubung/);
   mode = "ok";
   await alert.getByRole("button", { name: "Coba lagi" }).click();
-  await p.getByRole("button", { name: "Kirim konfirmasi" }).waitFor();
+  await alert.waitFor({ state: "detached" });
   assert.equal(await p.getByRole("textbox", { name: "Nama" }).inputValue(), "Siti Rahma & Keluarga");
 });
 

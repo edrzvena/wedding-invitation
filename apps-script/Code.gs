@@ -17,10 +17,12 @@ var CONFIG = {
   /** Base URL used by the `link` column in the Tamu sheet. Change it when the domain is ready. */
   BASE_URL: 'http://localhost:5173/',
   /**
-   * When false, only slugs registered in the Tamu sheet may submit an RSVP (strongest spam protection).
-   * When true, visitors without a valid slug can also RSVP with a manually typed name.
+   * When true, visitors without a valid personal link can RSVP with a manually typed name
+   * (stored with an empty slug, duplicate guard keyed by name).
+   * When false, only slugs registered in the Tamu sheet may submit (strongest spam protection).
+   * Keep in sync with content.rsvp.allowUnregistered in src/content.ts.
    */
-  ALLOW_UNREGISTERED_RSVP: false,
+  ALLOW_UNREGISTERED_RSVP: true,
   WISHES_PAGE_SIZE: 10,
   WISHES_CACHE_SECONDS: 60,
   DUPLICATE_WINDOW_SECONDS: 30,
