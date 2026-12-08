@@ -13,35 +13,11 @@ import { Hero } from "./sections/Hero";
 import { Rsvp } from "./sections/Rsvp";
 import { Story } from "./sections/Story";
 import { Wishes } from "./sections/Wishes";
-import { formatDate } from "./lib/format";
 import { images } from "./lib/images";
 import { useGuest } from "./lib/useGuest";
 import { useMusic } from "./lib/useMusic";
 
 const hasGallery = images.gallery.length > 0;
-
-/** Wide screens only: quiet typographic panels on both sides of the centered card. */
-function DesktopAside({ visible, guestName }: { visible: boolean; guestName: string | null }) {
-  const side = "fixed inset-y-0 hidden w-[calc(50vw-240px)] flex-col justify-center px-[4vw] transition-opacity duration-1000 lg:flex";
-  return (
-    <div aria-hidden className={visible ? "opacity-100" : "opacity-0"}>
-      <div className={`${side} left-0`}>
-        <p className="eyebrow text-ink-muted">{content.cover.eyebrow}</p>
-        <p className="mt-6 font-display text-[clamp(3.5rem,6vw,6rem)] leading-[0.88] font-light italic">
-          {content.groom.nickname}
-          <br />
-          <span className="text-accent">&amp;</span> {content.bride.nickname}
-        </p>
-      </div>
-      <div className={`${side} right-0 items-end text-right`}>
-        <p className="eyebrow text-ink-muted">{formatDate(content.events[0]!.start)}</p>
-        <div className="my-6 h-px w-12 bg-line" />
-        <p className="text-sm text-ink-muted">{content.cover.salutation}</p>
-        <p className="mt-2 max-w-[18ch] font-display text-3xl leading-tight">{guestName ?? content.cover.fallbackGuest}</p>
-      </div>
-    </div>
-  );
-}
 
 export default function App() {
   const { slug, guest, loading, failed, retry } = useGuest();
@@ -79,9 +55,7 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         {coverMounted && <Cover guestName={guest?.nama ?? null} onOpen={handleOpen} onClosed={handleCoverClosed} />}
 
-        <DesktopAside visible={opened} guestName={guest?.nama ?? null} />
-
-        <main ref={mainRef} className="relative mx-auto max-w-[480px] overflow-x-clip bg-ivory shadow-[0_0_80px_rgba(43,43,43,0.08)]">
+        <main ref={mainRef} className="relative overflow-x-clip bg-ivory">
           <Hero opened={opened} />
           <Couple index={next()} />
           {content.story.enabled && content.story.items.length > 0 && <Story index={next()} />}

@@ -45,7 +45,7 @@ export function Cover({ guestName, onOpen, onClosed }: CoverProps) {
       onTransitionEnd={(e) => e.target === e.currentTarget && lifting && onClosed()}
     >
       <div
-        className={`mx-auto flex h-full max-w-[480px] flex-col items-center px-8 pt-[max(3.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))] text-center transition-opacity duration-500 ${
+        className={`mx-auto flex h-full max-w-[480px] flex-col lg:max-w-[640px] items-center px-8 pt-[max(3.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))] text-center transition-opacity duration-500 ${
           lifting ? "opacity-0" : ""
         }`}
       >
@@ -53,9 +53,9 @@ export function Cover({ guestName, onOpen, onClosed }: CoverProps) {
 
         <div className="flex flex-1 flex-col items-center justify-center">
           <h1 id="cover-names" className="font-display leading-[0.86] font-light italic">
-            <span className="block text-[clamp(4rem,22vw,6.5rem)]">{content.groom.nickname}</span>
-            <span className="my-1 block text-[clamp(2.5rem,12vw,3.5rem)] text-accent">&amp;</span>
-            <span className="block text-[clamp(4rem,22vw,6.5rem)]">{content.bride.nickname}</span>
+            <span className="block text-[clamp(4rem,22vw,6.5rem)] lg:text-[clamp(6.5rem,11vh,9rem)]">{content.groom.nickname}</span>
+            <span className="my-1 block text-[clamp(2.5rem,12vw,3.5rem)] text-accent lg:text-[clamp(3.5rem,6vh,5rem)]">&amp;</span>
+            <span className="block text-[clamp(4rem,22vw,6.5rem)] lg:text-[clamp(6.5rem,11vh,9rem)]">{content.bride.nickname}</span>
           </h1>
           <p className="mt-8 font-display text-lg tracking-[0.2em] text-ink-muted">{formatNumericDate(firstEvent.start)}</p>
         </div>
@@ -68,7 +68,7 @@ export function Cover({ guestName, onOpen, onClosed }: CoverProps) {
             {name}
           </p>
           <p className="mx-auto mt-3 max-w-[30ch] text-xs leading-relaxed text-ink-muted">{content.cover.note}</p>
-          <button type="button" onClick={open} className="btn-solid mt-8 w-full">
+          <button type="button" onClick={open} className="btn-solid mt-8 w-full lg:mx-auto lg:max-w-sm">
             {content.cover.openButton}
             <ArrowRight />
           </button>

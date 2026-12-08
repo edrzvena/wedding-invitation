@@ -7,7 +7,6 @@
 @theme {
   --color-ivory: #f7f3ec;
   --color-paper: #fbf9f5;
-  --color-sand: #e9e2d6;
   --color-ink: #2b2b2b;
   --color-ink-muted: #5e5a54;
   --color-line: #d9d2c5;
@@ -58,7 +57,7 @@
   }
 
   body {
-    @apply bg-sand text-ink font-sans antialiased;
+    @apply bg-ivory text-ink font-sans antialiased;
     font-feature-settings: "kern", "liga";
     text-rendering: optimizeLegibility;
   }
@@ -71,6 +70,11 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
+}
+
+/* Page container: full width on phones, a centered editorial measure on larger screens. */
+@utility page {
+  @apply mx-auto w-full max-w-[1240px] px-7 md:px-12 lg:px-16;
 }
 
 /* Small uppercase label used for eyebrows and meta text. */

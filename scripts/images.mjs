@@ -28,7 +28,7 @@ const MAX_GALLERY = 12;
 const QUALITY = 76;
 
 const SINGLES = {
-  hero: { widths: [480, 960, 1440], placeholder: [1200, 1600], label: "Foto Hero" },
+  hero: { widths: [480, 960, 1440, 1920], placeholder: [1200, 1600], label: "Foto Hero" },
   groom: { widths: [400, 800], placeholder: [960, 1200], label: "Foto Mempelai Pria" },
   bride: { widths: [400, 800], placeholder: [960, 1200], label: "Foto Mempelai Wanita" },
 };

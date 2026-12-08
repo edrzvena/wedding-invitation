@@ -97,17 +97,18 @@ export function Gallery({ index }: { index: number }) {
   if (photos.length === 0) return null;
 
   return (
-    <section aria-labelledby="gallery-title" className="py-24">
-      <div className="px-7">
+    <section aria-labelledby="gallery-title" className="py-24 lg:py-36">
+      <div className="page">
         <SectionTitle index={index} id="gallery-title" label={content.gallery.label} title={content.gallery.title} />
       </div>
 
-      {/* Editorial rhythm: every third photo runs full width, the rest sit in pairs. */}
-      <ul className="mt-14 grid grid-cols-2 gap-1.5 px-1.5">
+      {/* Phones: every third photo runs full width, the rest sit in pairs (cropped to a rhythm).
+          Desktop: a 3-column masonry that keeps each photo's own proportions. */}
+      <ul className="mt-14 grid grid-cols-2 gap-1.5 px-1.5 lg:page lg:mt-20 lg:block lg:columns-3 lg:gap-4">
         {photos.map((photo, i) => {
           const wide = i % 3 === 0;
           return (
-            <li key={photo.src} className={wide ? "col-span-2" : ""}>
+            <li key={photo.src} className={`lg:mb-4 lg:break-inside-avoid ${wide ? "col-span-2" : ""}`}>
               <Reveal delay={wide ? 0 : (i % 3) * 0.08}>
                 <button
                   type="button"
@@ -118,8 +119,8 @@ export function Gallery({ index }: { index: number }) {
                   <Picture
                     image={photo}
                     alt=""
-                    sizes={wide ? "(min-width: 480px) 480px, 100vw" : "(min-width: 480px) 240px, 50vw"}
-                    className={`w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${wide ? "aspect-[4/3]" : "aspect-[3/4]"}`}
+                    sizes={wide ? "(min-width: 1024px) 380px, 100vw" : "(min-width: 1024px) 380px, 50vw"}
+                    className={`w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:aspect-auto ${wide ? "aspect-[4/3]" : "aspect-[3/4]"}`}
                   />
                 </button>
               </Reveal>
