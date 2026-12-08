@@ -8,7 +8,7 @@ import { images, type ImageAsset } from "../lib/images";
 function Profile({ person, image, role }: { person: Person; image: ImageAsset; role: string }) {
   return (
     <article>
-      <Mount tone="shade" label={role.charAt(0).toUpperCase() + role.slice(1)}>
+      <Mount tone="shade" framed label={role.charAt(0).toUpperCase() + role.slice(1)}>
         <Picture
           image={image}
           alt={`Foto ${person.nickname}, ${role}`}
