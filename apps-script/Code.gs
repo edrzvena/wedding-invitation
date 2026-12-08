@@ -35,7 +35,7 @@ var SHEET_GUESTS = 'Tamu';
 var SHEET_RSVP = 'RSVP';
 var GUEST_HEADERS = ['slug', 'nama', 'sesi', 'link'];
 var RSVP_HEADERS = ['timestamp', 'slug', 'nama', 'hadir', 'jumlah', 'ucapan', 'tampil'];
-var SESSIONS = ['pemberkatan', 'resepsi', 'keduanya'];
+var SESSIONS = ['akad', 'resepsi', 'keduanya'];
 
 // ---------------------------------------------------------------------------
 // HTTP handlers

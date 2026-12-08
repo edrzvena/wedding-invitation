@@ -1,6 +1,7 @@
 export type Attendance = "ya" | "tidak";
 
-export type Session = "pemberkatan" | "resepsi" | "keduanya";
+/** Informational column in the Tamu sheet (its dropdown lives in the deployed Code.gs); never shown on the page. */
+export type Session = string;
 
 export interface RsvpStatus {
   hadir: Attendance;
