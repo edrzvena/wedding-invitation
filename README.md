@@ -33,7 +33,7 @@ into generic AI-looking design.
 | --- | --- |
 | Colour | `paper #FAF9F6`, `paper-shade #F0EEE8` (alternate sections), `ink #1B2333` (text and the one primary button style), `ink-soft #4F5668`, `night #141A26` (dark bands). One ink, no accent colour. |
 | Type | Bodoni Moda (upright, optical size pinned) for names and headings; Instrument Sans for everything else. Sentence case everywhere. |
-| Shape | Photos are square-cornered like prints; fields 8px; cards 12px; buttons are pills. Portraits and love-story photos sit in a paper mat (`Mount`); hero, interlude and gallery photos run without one. |
+| Shape | Photos are square-cornered like prints; fields 8px; cards 12px; buttons are pills. Love-story photos sit in a paper mat (`Mount`). The couple portraits run edge to edge as a two-page spread with the first names at display size; hero, interlude and gallery photos run without a mat. |
 | Surface | Flat paper everywhere, no texture, noise or grain (a paper-fibre scan on the cover was tried and rejected). |
 | Motion | Only two: the opening (a print-sized window cut in the cover paper over the hero photo, which then widens to full screen while the photo settles; `src/lib/coverReveal.ts`), and a light parallax on the hero photo. No scroll-triggered fades, no envelopes. |
 | Numbers | Real figures are the display moments: the wedding date set huge on the night band, event times as the largest thing on each card, the year beside each love-story moment. Never decorative numbering. |
