@@ -59,9 +59,24 @@ t("validation: name, attendance, party size, wish length", () => {
   assert.equal(rsvp.data.length, 1, "nothing written");
 });
 
-t("unregistered slug is rejected while ALLOW_UNREGISTERED_RSVP is false", () => {
+t("unregistered slug is rejected when ALLOW_UNREGISTERED_RSVP is false", () => {
+  gas.ctx.CONFIG.ALLOW_UNREGISTERED_RSVP = false;
   assert.match(gas.post({ ...base, slug: "nobody" }).error, /tidak dikenali/);
   assert.match(gas.post({ ...base, slug: "" }).error, /tidak dikenali/);
+  assert.equal(rsvp.data.length, 1, "nothing written");
+  gas.ctx.CONFIG.ALLOW_UNREGISTERED_RSVP = true;
+});
+
+t("unregistered visitors can RSVP by name (default), stored without a slug", () => {
+  assert.equal(gas.ctx.CONFIG.ALLOW_UNREGISTERED_RSVP, true, "default must match content.rsvp.allowUnregistered");
+  assert.deepEqual(gas.post({ ...base, slug: "typo-slug", nama: "Tamu Umum", ucapan: "" }), { ok: true });
+  const row = rsvp.data.at(-1);
+  assert.equal(row[1], "", "unknown slug is not stored");
+  assert.equal(row[2], "Tamu Umum");
+  assert.match(gas.post({ ...base, slug: "", nama: "tamu umum", ucapan: "" }).error, /baru saja terkirim/, "dedupe by name, case-insensitive");
+  assert.deepEqual(gas.post({ ...base, slug: "", nama: "Tamu Lain", ucapan: "" }), { ok: true }, "different name is fine");
+  rsvp.data.splice(1); // reset RSVP rows for the next tests
+  rsvp.raw = [];
 });
 
 t("honeypot silently drops the request", () => {
