@@ -13,7 +13,7 @@ const guests: Record<string, Guest> = {
 };
 
 const wishes: Wish[] = [
-  { nama: "Siti Rahma", ucapan: "Selamat menempuh hidup baru! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.", waktu: minutesAgo(12) },
+  { nama: "Siti Rahma", ucapan: "Selamat menempuh hidup baru! Tuhan memberkati rumah tangga kalian, penuh kasih sampai akhir hayat.", waktu: minutesAgo(12) },
   { nama: "Andi Wijaya", ucapan: "Bahagia selalu untuk kalian berdua. Sampai jumpa di hari H!", waktu: minutesAgo(180) },
   { nama: "Dewi Lestari", ucapan: "Akhirnya! Turut berbahagia, semoga langgeng sampai kakek nenek.", waktu: minutesAgo(60 * 26) },
 ];

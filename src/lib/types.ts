@@ -1,6 +1,6 @@
 export type Attendance = "ya" | "tidak";
 
-export type Session = "akad" | "resepsi" | "keduanya";
+export type Session = "pemberkatan" | "resepsi" | "keduanya";
 
 export interface RsvpStatus {
   hadir: Attendance;

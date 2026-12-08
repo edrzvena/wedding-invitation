@@ -81,11 +81,11 @@ t("registered guest: name on cover, RSVP stored in sheet via text/plain POST", a
   assert.match(seen.posts.at(-1).contentType, /^text\/plain/);
   assert.equal(seen.preflights, 0, "no CORS preflight");
 
-  // New wish appears at the top of the wall
-  const first = p.locator('section[aria-labelledby="wishes-title"] li').first();
+  // New wish is pulled out as the featured quote at the top of the wall
+  const first = p.locator('section[aria-labelledby="wishes-title"] figure').first();
   await first.scrollIntoViewIfNeeded();
   await p.waitForTimeout(900);
-  assert.match(await first.textContent(), /Budi Santoso.*1\/2 doa terbaik/);
+  assert.match(await first.textContent(), /1\/2 doa terbaik.*Budi Santoso/);
   assert.deepEqual(p.errors, []);
 });
 

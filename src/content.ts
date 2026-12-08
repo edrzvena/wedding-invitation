@@ -5,6 +5,7 @@
  */
 
 export interface Person {
+  /** Catholic invitations usually lead with the baptismal name, e.g. "Stefanus Adrian Wijaya, S.T." */
   fullName: string;
   nickname: string;
   /** e.g. "Putra pertama dari" */
@@ -16,7 +17,7 @@ export interface Person {
 }
 
 export interface EventInfo {
-  id: "akad" | "resepsi";
+  id: "pemberkatan" | "resepsi";
   title: string;
   /** ISO 8601 with timezone offset, e.g. 2027-05-15T08:00:00+07:00 */
   start: string;
@@ -43,7 +44,7 @@ export interface GiftAccount {
 
 export const content = {
   meta: {
-    title: "Pernikahan Raka & Nadia", // PLACEHOLDER
+    title: "Pernikahan Adrian & Clara", // PLACEHOLDER
     /** Used for the page description and the WhatsApp preview (the date is prepended automatically). */
     description: "Dengan penuh syukur, kami mengundang Anda untuk hadir di hari bahagia kami.",
     timeZone: "Asia/Jakarta",
@@ -52,21 +53,21 @@ export const content = {
 
   // PLACEHOLDER: replace with the real couple.
   groom: {
-    fullName: "Raka Pradipta, S.T.",
-    nickname: "Raka",
+    fullName: "Stefanus Adrian Wijaya, S.T.",
+    nickname: "Adrian",
     relation: "Putra pertama dari",
-    father: "Bapak Hendra Pradipta",
-    mother: "Ibu Ratna Sari",
-    instagram: "raka.pradipta",
+    father: "Bapak Yohanes Wijaya",
+    mother: "Ibu Theresia Susanti",
+    instagram: "adrian.wijaya",
   } satisfies Person as Person,
 
   bride: {
-    fullName: "Nadia Kirana, S.Ds.",
-    nickname: "Nadia",
+    fullName: "Maria Clara Hartono, S.Ds.",
+    nickname: "Clara",
     relation: "Putri kedua dari",
-    father: "Bapak Arief Kurniawan",
-    mother: "Ibu Maya Lestari",
-    instagram: "nadiakirana",
+    father: "Bapak Fransiskus Hartono",
+    mother: "Ibu Elisabeth Wulandari",
+    instagram: "clarahartono",
   } satisfies Person as Person,
 
   cover: {
@@ -77,16 +78,18 @@ export const content = {
     openButton: "Buka undangan",
   },
 
-  // PLACEHOLDER: opening verse or quote.
+  // Opening verse, Alkitab Terjemahan Baru (LAI), checked word for word against alkitab.sabda.org.
+  // Other verses often used: Kejadian 2:24, Pengkhotbah 4:12, Kolose 3:14. Copy any replacement
+  // exactly from the TB text, and have it read over by family before sending.
   quote: {
-    text: "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.",
-    source: "QS. Ar-Rum: 21",
+    text: "Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.",
+    source: "Matius 19:6",
   },
 
   couple: {
     title: "Kedua mempelai",
     intro:
-      "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:",
+      "Dengan memohon rahmat dan berkat Tuhan, kami bermaksud menyelenggarakan pernikahan putra-putri kami:",
   },
 
   // PLACEHOLDER: 3–5 moments. Photos: assets/photos/story/1.jpg, 2.jpg, … (same order).
@@ -125,20 +128,22 @@ export const content = {
   },
 
   eventSection: {
-    title: "Akad & resepsi",
+    title: "Pemberkatan & resepsi",
     intro: "Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.",
   },
 
   // PLACEHOLDER: dates, venues and map links.
+  // Name the church ceremony the way the parish does on its schedule: "Pemberkatan pernikahan" fits
+  // with or without a Mass; "Misa Sakramen Perkawinan" when it is celebrated within a Mass.
   events: [
     {
-      id: "akad",
-      title: "Akad nikah",
+      id: "pemberkatan",
+      title: "Pemberkatan pernikahan",
       start: "2027-05-15T08:00:00+07:00",
       end: "2027-05-15T10:00:00+07:00",
-      venue: "Masjid Raya Bintaro Jaya",
-      address: "Jl. Bintaro Utama 3A, Pondok Aren, Tangerang Selatan",
-      mapsUrl: "https://maps.google.com/?q=Masjid+Raya+Bintaro+Jaya",
+      venue: "Gereja Santo Matius Penginjil",
+      address: "Bintaro Jaya, Tangerang Selatan",
+      mapsUrl: "https://maps.google.com/?q=Gereja+Santo+Matius+Penginjil+Bintaro",
     },
     {
       id: "resepsi",
@@ -180,15 +185,18 @@ export const content = {
     intro:
       "Doa restu Anda adalah hadiah terindah bagi kami. Namun apabila ingin memberikan tanda kasih, Anda dapat mengirimkannya melalui:",
     accounts: [
-      { provider: "BCA", number: "1234567890", holder: "Raka Pradipta" },
-      { provider: "Mandiri", number: "1370012345678", holder: "Nadia Kirana" },
-      { provider: "GoPay", number: "081234567890", holder: "Nadia Kirana" },
+      { provider: "BCA", number: "1234567890", holder: "Adrian Wijaya" },
+      { provider: "Mandiri", number: "1370012345678", holder: "Clara Hartono" },
+      { provider: "GoPay", number: "081234567890", holder: "Clara Hartono" },
     ] satisfies GiftAccount[] as GiftAccount[],
   },
 
+  // "Bapak/Ibu/Saudara/i" in these texts is replaced by the guest's name on personal links.
   closing: {
     text: "Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.",
     signoff: "Kami yang berbahagia,",
+    /** Shown under the couple's names; built from the parents in groom/bride. */
+    familyPrefix: "Keluarga",
   },
 
   music: {

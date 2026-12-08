@@ -2,6 +2,7 @@ import { content, type EventInfo } from "../content";
 import { MapPin } from "../components/Icons";
 import { SectionTitle } from "../components/SectionTitle";
 import { googleCalendarUrl, icsDataUrl } from "../lib/calendar";
+import { addressTo } from "../lib/address";
 import { formatDate, formatTime } from "../lib/format";
 
 /**
@@ -46,11 +47,11 @@ function EventCard({ event }: { event: EventInfo }) {
   );
 }
 
-export function Event() {
+export function Event({ guestName }: { guestName: string | null }) {
   return (
     <section aria-labelledby="event-title" className="py-20 lg:py-32">
       <div className="page">
-        <SectionTitle id="event-title" title={content.eventSection.title} intro={content.eventSection.intro} />
+        <SectionTitle id="event-title" title={content.eventSection.title} intro={addressTo(content.eventSection.intro, guestName)} />
         <div className="mt-10 grid gap-4 md:grid-cols-2 md:gap-6 lg:mt-14">
           {content.events.map((event) => (
             <EventCard key={event.id} event={event} />
