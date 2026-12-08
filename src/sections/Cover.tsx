@@ -50,9 +50,11 @@ export function Cover({ guestName, onOpen, onClosed }: CoverProps) {
       ref={coverRef}
       className={`fixed inset-0 z-50 overflow-hidden bg-paper ${lifting ? "pointer-events-none" : ""}`}
     >
+      {/* The card itself: a scan of real paper fibres (public/textures), multiplied in very faintly. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[url(/textures/paper.webp)] bg-cover bg-center opacity-40 mix-blend-multiply" />
       <div
         ref={textRef}
-        className="mx-auto flex h-full max-w-[560px] flex-col items-center px-8 pt-[max(3.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))] text-center"
+        className="relative mx-auto flex h-full max-w-[560px] flex-col items-center px-8 pt-[max(3.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))] text-center"
       >
         <p className="text-sm text-ink-soft">{content.cover.kicker}</p>
 

@@ -20,3 +20,9 @@ required), used until the couple's own photos are ready. Replace the files in th
 | `story/1.jpg` | Foto Pettine | https://unsplash.com/photos/a-bride-and-groom-walking-on-a-hill-IfjHaIoAoqE |
 | `story/2.jpg` | Jeremy Wong Weddings | https://unsplash.com/photos/man-and-woman-holding-hands-focus-photo-464ps_nOflw |
 | `story/3.jpg` | Samantha Gades | https://unsplash.com/photos/woman-touch-mans-hand-N1CZNuM_Fd8 |
+
+## Texture
+
+| File | Source | License |
+| --- | --- | --- |
+| `public/textures/paper.webp` (cover paper fibres, flattened and lightened) | "Blank page, brown paper texture" (Internet Archive Book Images), https://commons.wikimedia.org/wiki/File:Blank_page,_brown_paper_texture_(14802136533).jpg | No known copyright restrictions |

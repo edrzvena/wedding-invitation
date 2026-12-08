@@ -6,6 +6,7 @@ import { SectionTitle } from "../components/SectionTitle";
 import { images } from "../lib/images";
 
 const photos = images.gallery;
+const captions = content.gallery.captions;
 interface Slot {
   className: string;
   /** Rendered width on desktop, for `sizes`. */
@@ -91,6 +92,7 @@ function Lightbox({ index, onChange, onClose }: { index: number; onChange: (i: n
         <div className="flex items-center justify-between px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
           <p className="pl-2 text-sm text-paper/75 tabular-nums" aria-live="polite">
             {index + 1} dari {photos.length}
+            {captions[index] && <span className="ml-3 text-paper/60">{captions[index]}</span>}
           </p>
           <button type="button" onClick={onClose} aria-label="Tutup galeri" className={control}>
             <Close width={20} height={20} />
@@ -127,33 +129,39 @@ export function Gallery() {
   if (photos.length === 0) return null;
 
   return (
-    <section aria-labelledby="gallery-title" className="py-20 lg:py-32">
+    // Night background, like prints hung in a darkened room: the photos carry the light.
+    <section aria-labelledby="gallery-title" className="bg-night py-20 text-paper lg:py-32 [&_*:focus-visible]:outline-paper">
       <div className="page">
         <SectionTitle id="gallery-title" title={content.gallery.title} />
+        <p className="mt-4 text-base text-paper/60">{photos.length} foto</p>
       </div>
 
       {/* Phones: every third photo runs full width at its own proportions, the rest sit in pairs.
           Desktop: an editorial spread. Photos keep their own proportions and come in pairs of
           unequal width (wide + narrow, then two offset mid-size), so no two rows look alike. */}
-      <ul className="mt-10 grid grid-cols-2 gap-1 px-1 lg:page lg:mt-16 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-24">
+      <ul className="page mt-10 grid grid-cols-2 gap-x-3 gap-y-8 lg:mt-16 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-24">
         {photos.map((photo, i) => {
           const wide = i % 3 === 0;
           const slot = DESKTOP_SLOTS[i]!;
+          const caption = captions[i];
           return (
             <li key={photo.src} className={`${wide ? "col-span-2" : ""} ${slot.className}`}>
-              <button
-                type="button"
-                onClick={() => setOpen(i)}
-                aria-label={`Perbesar ${alt(i).toLowerCase()}`}
-                className="block w-full overflow-hidden"
-              >
-                <Picture
-                  image={photo}
-                  alt=""
-                  sizes={`(min-width: 1024px) ${slot.size}, ${wide ? "100vw" : "50vw"}`}
-                  className={`w-full object-cover transition-opacity duration-150 hover:opacity-90 lg:aspect-auto ${wide ? "aspect-auto" : "aspect-[3/4]"}`}
-                />
-              </button>
+              <figure>
+                <button
+                  type="button"
+                  onClick={() => setOpen(i)}
+                  aria-label={`Perbesar ${alt(i).toLowerCase()}`}
+                  className="block w-full overflow-hidden"
+                >
+                  <Picture
+                    image={photo}
+                    alt=""
+                    sizes={`(min-width: 1024px) ${slot.size}, ${wide ? "92vw" : "46vw"}`}
+                    className={`w-full object-cover transition-opacity duration-150 hover:opacity-90 lg:aspect-auto ${wide ? "aspect-auto" : "aspect-[3/4]"}`}
+                  />
+                </button>
+                {caption && <figcaption className="mt-3 text-sm text-paper/60">{caption}</figcaption>}
+              </figure>
             </li>
           );
         })}
