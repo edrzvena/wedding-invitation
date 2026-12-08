@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — editorial modern.
+ * One accent only: a muted, sun-faded terracotta deepened to pass WCAG AA on ivory (≈5.5:1).
+ */
+@theme {
+  --color-ivory: #f7f3ec;
+  --color-paper: #fbf9f5;
+  --color-ink: #2b2b2b;
+  --color-ink-muted: #5e5a54;
+  --color-line: #d9d2c5;
+  --color-accent: #9c4a2f;
+
+  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent text-ivory;
+  }
+}
