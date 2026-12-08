@@ -1,4 +1,5 @@
 import { content } from "../content";
+import { Mount } from "../components/Mount";
 import { Picture } from "../components/Picture";
 import { SectionTitle } from "../components/SectionTitle";
 import { images } from "../lib/images";
@@ -29,12 +30,16 @@ export function Story() {
                 </div>
                 <div className="mt-6 lg:col-span-7 lg:col-start-6 lg:mt-3">
                   {photo && (
-                    <Picture
-                      image={photo}
-                      alt={`${moment.title}, ${moment.date}`}
-                      sizes="(min-width: 1024px) 640px, 100vw"
-                      className="mb-6 aspect-[3/2] w-full object-cover lg:mb-8"
-                    />
+                    <div className="mb-6 lg:mb-8">
+                      <Mount tone="paper">
+                        <Picture
+                          image={photo}
+                          alt={`${moment.title}, ${moment.date}`}
+                          sizes="(min-width: 1024px) 600px, 92vw"
+                          className="aspect-[3/2] w-full object-cover"
+                        />
+                      </Mount>
+                    </div>
                   )}
                   <p className="text-sm text-ink-soft">{moment.date}</p>
                   <h3 className="mt-1 font-display text-[1.75rem] leading-tight font-medium lg:text-[2.25rem]">{moment.title}</h3>

@@ -1,5 +1,6 @@
 import { content, type Person } from "../content";
 import { Instagram } from "../components/Icons";
+import { Mount } from "../components/Mount";
 import { Picture } from "../components/Picture";
 import { SectionTitle } from "../components/SectionTitle";
 import { images, type ImageAsset } from "../lib/images";
@@ -7,12 +8,14 @@ import { images, type ImageAsset } from "../lib/images";
 function Profile({ person, image, role }: { person: Person; image: ImageAsset; role: string }) {
   return (
     <article>
-      <Picture
-        image={image}
-        alt={`Foto ${person.nickname}, ${role}`}
-        sizes="(min-width: 1024px) 480px, (min-width: 768px) 45vw, 100vw"
-        className="aspect-[4/5] w-full object-cover"
-      />
+      <Mount tone="shade">
+        <Picture
+          image={image}
+          alt={`Foto ${person.nickname}, ${role}`}
+          sizes="(min-width: 1024px) 440px, (min-width: 768px) 42vw, 92vw"
+          className="aspect-[4/5] w-full object-cover"
+        />
+      </Mount>
       <h3 className="mt-6 font-display text-[1.875rem] leading-tight font-medium lg:mt-8 lg:text-[2.25rem]">{person.fullName}</h3>
       <p className="mt-2 text-base leading-relaxed text-ink-soft">
         {person.relation} {person.father} dan {person.mother}
