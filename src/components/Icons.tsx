@@ -76,3 +76,11 @@ export const Check = (p: SVGProps<SVGSVGElement>) => (
     <path d="M4.5 12.5l5 5 10-11" />
   </svg>
 );
+
+/** Speaker with a cross: shown on the music button while the music is paused. */
+export const SpeakerOff = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+    <path d="M16 9.5l5 5M21 9.5l-5 5" />
+  </svg>
+);

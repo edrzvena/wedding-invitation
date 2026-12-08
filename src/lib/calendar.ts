@@ -18,7 +18,7 @@ export function googleCalendarUrl(event: EventInfo): string {
   return `https://calendar.google.com/calendar/render?${params}`;
 }
 
-const escapeIcs = (text: string) => text.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+const escapeIcs = (text: string) => text.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
 
 /** data: URL for an .ics file (works for Apple Calendar & Outlook, no JavaScript download needed). */
 export function icsDataUrl(event: EventInfo): string {

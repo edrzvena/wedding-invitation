@@ -49,7 +49,7 @@ function siteMeta(siteUrl: string, isBuild: boolean): Plugin {
       const values: Record<string, string> = {
         SITE_TITLE: content.meta.title,
         SITE_DESCRIPTION: content.meta.description,
-        SITE_OG_DESCRIPTION: `${date} · ${content.meta.description}`,
+        SITE_OG_DESCRIPTION: `${date}. ${content.meta.description}`,
         SITE_OG_IMAGE: `${siteUrl}/og.jpg?v=${version}`,
       };
       return html
