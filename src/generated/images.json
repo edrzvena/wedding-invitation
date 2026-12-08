@@ -49,6 +49,32 @@
       "placeholder": true
     }
   ],
+  "story": [
+    {
+      "src": "/images/story-1-960.webp",
+      "srcSet": "/images/story-1-480.webp 480w, /images/story-1-960.webp 960w",
+      "width": 1200,
+      "height": 900,
+      "color": "#887868",
+      "placeholder": true
+    },
+    {
+      "src": "/images/story-2-960.webp",
+      "srcSet": "/images/story-2-480.webp 480w, /images/story-2-960.webp 960w",
+      "width": 1200,
+      "height": 900,
+      "color": "#b8a898",
+      "placeholder": true
+    },
+    {
+      "src": "/images/story-3-960.webp",
+      "srcSet": "/images/story-3-480.webp 480w, /images/story-3-960.webp 960w",
+      "width": 1200,
+      "height": 900,
+      "color": "#a89888",
+      "placeholder": true
+    }
+  ],
   "hero": {
     "src": "/images/hero-960.webp",
     "srcSet": "/images/hero-480.webp 480w, /images/hero-960.webp 960w",

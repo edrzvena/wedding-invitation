@@ -16,4 +16,5 @@ export const images = manifest as {
   groom: ImageAsset;
   bride: ImageAsset;
   gallery: ImageAsset[];
+  story: ImageAsset[];
 };
