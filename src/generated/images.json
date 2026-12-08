@@ -1,0 +1,76 @@
+{
+  "gallery": [
+    {
+      "src": "/images/gallery-1-960.webp",
+      "srcSet": "/images/gallery-1-480.webp 480w, /images/gallery-1-960.webp 960w",
+      "width": 1200,
+      "height": 1600,
+      "color": "#a89888",
+      "placeholder": true
+    },
+    {
+      "src": "/images/gallery-2-960.webp",
+      "srcSet": "/images/gallery-2-480.webp 480w, /images/gallery-2-960.webp 960w",
+      "width": 1200,
+      "height": 1200,
+      "color": "#887868",
+      "placeholder": true
+    },
+    {
+      "src": "/images/gallery-3-960.webp",
+      "srcSet": "/images/gallery-3-480.webp 480w, /images/gallery-3-960.webp 960w",
+      "width": 1200,
+      "height": 1500,
+      "color": "#b8a898",
+      "placeholder": true
+    },
+    {
+      "src": "/images/gallery-4-1440.webp",
+      "srcSet": "/images/gallery-4-480.webp 480w, /images/gallery-4-960.webp 960w, /images/gallery-4-1440.webp 1440w",
+      "width": 1600,
+      "height": 1200,
+      "color": "#a89888",
+      "placeholder": true
+    },
+    {
+      "src": "/images/gallery-5-960.webp",
+      "srcSet": "/images/gallery-5-480.webp 480w, /images/gallery-5-960.webp 960w",
+      "width": 1200,
+      "height": 1600,
+      "color": "#887868",
+      "placeholder": true
+    },
+    {
+      "src": "/images/gallery-6-960.webp",
+      "srcSet": "/images/gallery-6-480.webp 480w, /images/gallery-6-960.webp 960w",
+      "width": 1200,
+      "height": 1200,
+      "color": "#b8a898",
+      "placeholder": true
+    }
+  ],
+  "hero": {
+    "src": "/images/hero-960.webp",
+    "srcSet": "/images/hero-480.webp 480w, /images/hero-960.webp 960w",
+    "width": 1200,
+    "height": 1600,
+    "color": "#a89888",
+    "placeholder": true
+  },
+  "groom": {
+    "src": "/images/groom-800.webp",
+    "srcSet": "/images/groom-400.webp 400w, /images/groom-800.webp 800w",
+    "width": 960,
+    "height": 1200,
+    "color": "#887868",
+    "placeholder": true
+  },
+  "bride": {
+    "src": "/images/bride-800.webp",
+    "srcSet": "/images/bride-400.webp 400w, /images/bride-800.webp 800w",
+    "width": 960,
+    "height": 1200,
+    "color": "#b8a898",
+    "placeholder": true
+  }
+}

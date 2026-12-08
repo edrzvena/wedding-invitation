@@ -1,25 +1,59 @@
+import { useEffect, useRef, useState } from "react";
 import { content } from "./content";
-import { isMockApi } from "./lib/api";
+import { Couple } from "./sections/Couple";
+import { Countdown } from "./sections/Countdown";
+import { Cover } from "./sections/Cover";
+import { Closing } from "./sections/Closing";
+import { Event } from "./sections/Event";
+import { Hero } from "./sections/Hero";
+import { Rsvp } from "./sections/Rsvp";
+import { Wishes } from "./sections/Wishes";
 import { useGuest } from "./lib/useGuest";
 
-/** Phase 1 shell: proves the data layer end to end. Real sections arrive in phase 2. */
 export default function App() {
-  const { guest, loading } = useGuest();
-  const name = guest?.nama ?? content.greeting.fallbackGuest;
+  const { slug, guest, loading } = useGuest();
+  const [opened, setOpened] = useState(false);
+  const [coverMounted, setCoverMounted] = useState(true);
+  const [wishesKey, setWishesKey] = useState(0);
+  const mainRef = useRef<HTMLElement>(null);
+
+  // Content stays locked (no scroll, not focusable) until the guest presses "Buka Undangan".
+  useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const root = document.documentElement;
+    root.style.overflow = opened ? "" : "hidden";
+    if (opened) mainRef.current?.removeAttribute("inert");
+    else mainRef.current?.setAttribute("inert", "");
+  }, [opened]);
+
+  const handleOpen = () => {
+    window.scrollTo(0, 0);
+    setOpened(true);
+  };
+
+  useEffect(() => {
+    document.title = guest ? `${content.meta.title} · Untuk ${guest.nama}` : content.meta.title;
+  }, [guest]);
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[480px] flex-col items-center justify-center gap-6 px-8 text-center">
-      <p className="text-xs tracking-[0.3em] text-ink-muted uppercase">The Wedding of</p>
-      <h1 className="font-display text-6xl leading-none font-light italic">
-        {content.groom.nickname} <span className="text-accent">&amp;</span> {content.bride.nickname}
-      </h1>
-      <div className="h-px w-16 bg-line" />
-      <p className="text-sm text-ink-muted">{content.greeting.salutation}</p>
-      <p className="font-display text-3xl" aria-live="polite">
-        {name}
-      </p>
-      {loading && <p className="text-xs text-ink-muted">Memuat data tamu…</p>}
-      {isMockApi && <p className="text-xs text-accent">Mode mock API (VITE_API_URL kosong)</p>}
-    </main>
+    <>
+      {coverMounted && <Cover guestName={guest?.nama ?? null} onOpen={handleOpen} onClosed={() => setCoverMounted(false)} />}
+
+      <main ref={mainRef} className="mx-auto max-w-[480px] overflow-x-clip bg-ivory shadow-[0_0_80px_rgba(43,43,43,0.08)]">
+        <Hero />
+        <Couple index={1} />
+        <Countdown index={2} />
+        <Event index={3} />
+        <Rsvp
+          index={4}
+          slug={slug}
+          guest={guest}
+          guestLoading={loading}
+          onSubmitted={(withWish) => withWish && setWishesKey((k) => k + 1)}
+        />
+        <Wishes index={5} refreshKey={wishesKey} />
+        <Closing />
+      </main>
+    </>
   );
 }

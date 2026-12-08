@@ -1,17 +1,18 @@
 /**
  * Single source of truth for every piece of invitation copy and event data.
  * Everything marked PLACEHOLDER must be replaced with the real details before launch.
+ * Photos live in assets/photos/ and are processed with `npm run images`.
  */
 
 export interface Person {
   fullName: string;
   nickname: string;
-  /** e.g. "Putra kedua dari" */
+  /** e.g. "Putra pertama dari" */
   relation: string;
   father: string;
   mother: string;
+  /** Instagram handle without @, optional. */
   instagram?: string;
-  photo: string;
 }
 
 export interface EventInfo {
@@ -27,8 +28,8 @@ export interface EventInfo {
 
 export const content = {
   meta: {
-    title: "The Wedding of Raka & Nadia", // PLACEHOLDER
-    description: "Dengan penuh syukur, kami mengundang Anda untuk hadir di hari bahagia kami.",
+    title: "The Wedding of Raka & Nadia", // PLACEHOLDER (also update index.html)
+    timeZone: "Asia/Jakarta",
     timezoneLabel: "WIB",
   },
 
@@ -40,8 +41,7 @@ export const content = {
     father: "Bapak Hendra Pradipta",
     mother: "Ibu Ratna Sari",
     instagram: "raka.pradipta",
-    photo: "/images/groom.webp",
-  } satisfies Person,
+  } satisfies Person as Person,
 
   bride: {
     fullName: "Nadia Kirana, S.Ds.",
@@ -50,12 +50,13 @@ export const content = {
     father: "Bapak Arief Kurniawan",
     mother: "Ibu Maya Lestari",
     instagram: "nadiakirana",
-    photo: "/images/bride.webp",
-  } satisfies Person,
+  } satisfies Person as Person,
 
-  greeting: {
-    fallbackGuest: "Bapak/Ibu/Saudara/i",
+  cover: {
+    eyebrow: "The Wedding of",
     salutation: "Kepada Yth.",
+    fallbackGuest: "Bapak/Ibu/Saudara/i",
+    note: "Mohon maaf apabila ada kesalahan penulisan nama dan gelar.",
     openButton: "Buka Undangan",
   },
 
@@ -63,6 +64,26 @@ export const content = {
   quote: {
     text: "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.",
     source: "QS. Ar-Rum: 21",
+  },
+
+  couple: {
+    label: "Mempelai",
+    title: "Dua nama, satu cerita",
+    intro:
+      "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:",
+  },
+
+  countdown: {
+    label: "Menuju Hari H",
+    title: "Hitung mundur",
+    ongoing: "Acara sedang berlangsung",
+    finished: "Acara telah berlangsung. Terima kasih atas doa dan kehadirannya.",
+  },
+
+  eventSection: {
+    label: "Acara",
+    title: "Waktu & tempat",
+    intro: "Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.",
   },
 
   // PLACEHOLDER: dates, venues and map links.
@@ -85,18 +106,39 @@ export const content = {
       address: "Jl. Boulevard Bintaro Jaya, Tangerang Selatan",
       mapsUrl: "https://maps.google.com/?q=Bintaro+Jaya",
     },
-  ] satisfies EventInfo[],
+  ] satisfies EventInfo[] as EventInfo[],
 
-  hero: {
-    photo: "/images/hero.webp",
+  gallery: {
+    label: "Galeri",
+    title: "Potret kami",
   },
 
-  // PLACEHOLDER: 6–12 WebP images.
-  gallery: [] as { src: string; alt: string }[],
+  rsvp: {
+    label: "RSVP",
+    title: "Konfirmasi kehadiran",
+    intro: "Bantu kami mempersiapkan hari bahagia dengan mengisi konfirmasi di bawah ini.",
+    /**
+     * Must match CONFIG.ALLOW_UNREGISTERED_RSVP in apps-script/Code.gs.
+     * false = only guests opening their personal link can RSVP.
+     */
+    allowUnregistered: false,
+    unregisteredNotice:
+      "Konfirmasi kehadiran hanya dapat diisi melalui link undangan personal yang kami kirimkan.",
+  },
+
+  wishes: {
+    label: "Ucapan",
+    title: "Doa & ucapan",
+    empty: "Belum ada ucapan. Jadilah yang pertama mengirim doa untuk kami.",
+  },
+
+  closing: {
+    text: "Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.",
+    signoff: "Kami yang berbahagia,",
+  },
 
   music: {
-    src: "/audio/song.mp3", // PLACEHOLDER: ≤ 3 MB
-    title: "",
+    src: "/audio/song.mp3", // PLACEHOLDER: ≤ 3 MB mp3
   },
 };
 
