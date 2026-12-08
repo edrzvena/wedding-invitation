@@ -1,13 +1,11 @@
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import { content } from "../content";
 import { Minus, Plus } from "../components/Icons";
-import { Reveal } from "../components/Reveal";
 import { SplitSection } from "../components/SplitSection";
 import { ApiError, MAX_PARTY_SIZE, MAX_WISH_LENGTH, postRsvp } from "../lib/api";
 import type { Attendance, Guest, RsvpStatus } from "../lib/types";
 
 interface RsvpProps {
-  index: number;
   slug: string;
   guest: Guest | null;
   guestLoading: boolean;
@@ -41,21 +39,33 @@ function validate(form: FormState): Errors {
 function StatusCard({ status, onEdit }: { status: RsvpStatus; onEdit: () => void }) {
   const attending = status.hadir === "ya";
   return (
-    <div className="border border-line bg-paper p-7 text-center" role="status">
-      <p className="eyebrow text-ink-muted">Konfirmasi terakhir kamu</p>
-      <p className="mt-4 font-display text-3xl italic">{attending ? "Insya Allah hadir" : "Berhalangan hadir"}</p>
-      {attending && <p className="mt-2 text-sm text-ink-muted">{status.jumlah} orang</p>}
-      <p className="mt-5 text-sm leading-relaxed text-ink-muted">
+    <div className="rounded-[var(--radius-card)] bg-paper p-7 lg:p-9" role="status">
+      <p className="text-sm text-ink-soft">Konfirmasi terakhir kamu</p>
+      <p className="mt-2 font-display text-[2rem] leading-tight font-medium">
+        {attending ? `Hadir, ${status.jumlah} orang` : "Berhalangan hadir"}
+      </p>
+      <p className="mt-3 text-base leading-relaxed text-ink-soft">
         {attending ? "Terima kasih, sampai jumpa di hari bahagia kami." : "Terima kasih atas doa dan kabarnya."}
       </p>
-      <button type="button" onClick={onEdit} className="link-underline mt-4 min-h-11 text-sm">
+      <button type="button" onClick={onEdit} className="btn-secondary mt-6">
         Ubah jawaban
       </button>
     </div>
   );
 }
 
-export function Rsvp({ index, slug, guest, guestLoading, guestFailed, onRetryGuest, onSubmitted }: RsvpProps) {
+function Notice({ tone = "info", children }: { tone?: "info" | "error"; children: ReactNode }) {
+  return (
+    <div
+      role={tone === "error" ? "alert" : undefined}
+      className={`rounded-[var(--radius-card)] p-5 text-base leading-relaxed ${tone === "error" ? "bg-danger/8 text-danger" : "bg-paper text-ink-soft"}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function Rsvp({ slug, guest, guestLoading, guestFailed, onRetryGuest, onSubmitted }: RsvpProps) {
   const ids = useId();
   const [form, setForm] = useState<FormState>({ nama: guest?.nama ?? "", hadir: "", jumlah: 1, ucapan: "", website: "" });
   const [errors, setErrors] = useState<Errors>({});
@@ -118,186 +128,172 @@ export function Rsvp({ index, slug, guest, guestLoading, guestFailed, onRetryGue
   };
 
   const retryNotice = (
-    <div className="border-l-2 border-danger pl-5" role="alert">
-      <p className="text-[0.9375rem] leading-relaxed text-ink-muted">
-        Data undangan belum berhasil dimuat. Periksa koneksi internet kamu, lalu coba lagi.
-      </p>
-      <button type="button" onClick={onRetryGuest} disabled={guestLoading} className="link-underline mt-2 min-h-11 text-sm">
+    <Notice tone="error">
+      Data undangan belum berhasil dimuat. Periksa koneksi internet kamu, lalu coba lagi.
+      <button type="button" onClick={onRetryGuest} disabled={guestLoading} className="text-link mt-2 flex min-h-11 items-center text-sm">
         Coba lagi
       </button>
-    </div>
+    </Notice>
   );
 
   let body;
   if (slug && guestLoading && !guest) {
     // Wait for a personal link to resolve, so a returning guest sees their status rather than an empty form.
-    body = <p className="text-sm text-ink-muted">Memuat data undangan…</p>;
+    body = <p className="text-base text-ink-soft">Memuat data undangan…</p>;
   } else if (!canRsvp && guestFailed) {
     body = retryNotice;
   } else if (!canRsvp) {
-    body = <p className="border-l-2 border-accent pl-5 text-[0.9375rem] leading-relaxed text-ink-muted">{content.rsvp.unregisteredNotice}</p>;
+    body = <Notice>{content.rsvp.unregisteredNotice}</Notice>;
   } else if (lastStatus && !editing) {
     body = <StatusCard status={lastStatus} onEdit={startEditing} />;
   } else {
     body = (
       <>
-      {/* Personal link that failed to load: the guest can still RSVP, but offer to load their details. */}
-      {guestFailed && <div className="mb-10">{retryNotice}</div>}
-      <form onSubmit={submit} noValidate className="space-y-9">
-        {/* Honeypot: hidden from people and assistive tech, bots tend to fill it. */}
-        <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden>
-          <label>
-            Website
-            <input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => update("website", e.target.value)} />
-          </label>
-        </div>
-
-        <div>
-          <label htmlFor={`${ids}-nama`} className="eyebrow text-ink-muted">
-            Nama
-          </label>
-          <input
-            id={`${ids}-nama`}
-            type="text"
-            autoComplete="name"
-            maxLength={60}
-            value={form.nama}
-            onChange={(e) => update("nama", e.target.value)}
-            aria-invalid={Boolean(errors.nama)}
-            aria-describedby={errors.nama ? `${ids}-nama-error` : undefined}
-            className="field font-display text-2xl"
-            placeholder="Nama lengkap"
-          />
-          {errors.nama && (
-            <p id={`${ids}-nama-error`} className="mt-2 text-sm text-danger">
-              {errors.nama}
-            </p>
-          )}
-        </div>
-
-        <fieldset aria-describedby={errors.hadir ? `${ids}-hadir-error` : undefined}>
-          <legend className="eyebrow text-ink-muted">Kehadiran</legend>
-          <div className="mt-3 grid grid-cols-2 gap-3">
-            {(
-              [
-                ["ya", "Hadir"],
-                ["tidak", "Tidak hadir"],
-              ] as const
-            ).map(([value, label], i) => (
-              <label
-                key={value}
-                className={`flex min-h-12 cursor-pointer items-center justify-center border text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
-                  form.hadir === value ? "border-ink bg-ink text-ivory" : "border-line hover:border-ink"
-                }`}
-              >
-                <input
-                  id={i === 0 ? `${ids}-hadir` : undefined}
-                  type="radio"
-                  name="hadir"
-                  value={value}
-                  checked={form.hadir === value}
-                  onChange={() => update("hadir", value)}
-                  className="sr-only"
-                />
-                {label}
-              </label>
-            ))}
+        {/* Personal link that failed to load: the guest can still RSVP, but offer to load their details. */}
+        {guestFailed && <div className="mb-8">{retryNotice}</div>}
+        <form onSubmit={submit} noValidate className="space-y-7">
+          {/* Honeypot: hidden from people and assistive tech, bots tend to fill it. */}
+          <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden>
+            <label>
+              Website
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => update("website", e.target.value)} />
+            </label>
           </div>
-          {errors.hadir && (
-            <p id={`${ids}-hadir-error`} className="mt-2 text-sm text-danger">
-              {errors.hadir}
-            </p>
-          )}
-        </fieldset>
 
-        {form.hadir === "ya" && (
           <div>
-            <p id={`${ids}-jumlah-label`} className="eyebrow text-ink-muted">
-              Jumlah orang
-            </p>
-            <div className="mt-3 flex items-center justify-between border-b border-line" role="group" aria-labelledby={`${ids}-jumlah-label`}>
-              <button
-                type="button"
-                onClick={() => update("jumlah", Math.max(1, form.jumlah - 1))}
-                disabled={form.jumlah <= 1}
-                aria-label="Kurangi"
-                className="flex size-12 items-center justify-center disabled:opacity-30"
-              >
-                <Minus />
-              </button>
-              <output aria-live="polite" className="font-display text-3xl tabular-nums lining-nums">
-                {form.jumlah}
-              </output>
-              <button
-                type="button"
-                onClick={() => update("jumlah", Math.min(MAX_PARTY_SIZE, form.jumlah + 1))}
-                disabled={form.jumlah >= MAX_PARTY_SIZE}
-                aria-label="Tambah"
-                className="flex size-12 items-center justify-center disabled:opacity-30"
-              >
-                <Plus />
-              </button>
+            <label htmlFor={`${ids}-nama`} className="label">
+              Nama
+            </label>
+            <input
+              id={`${ids}-nama`}
+              type="text"
+              autoComplete="name"
+              maxLength={60}
+              value={form.nama}
+              onChange={(e) => update("nama", e.target.value)}
+              aria-invalid={Boolean(errors.nama)}
+              aria-describedby={errors.nama ? `${ids}-nama-error` : undefined}
+              className="field"
+              placeholder="Nama lengkap"
+            />
+            {errors.nama && (
+              <p id={`${ids}-nama-error`} className="mt-2 text-sm text-danger">
+                {errors.nama}
+              </p>
+            )}
+          </div>
+
+          <fieldset aria-describedby={errors.hadir ? `${ids}-hadir-error` : undefined}>
+            <legend className="label">Kehadiran</legend>
+            <div className="grid grid-cols-2 gap-3">
+              {(
+                [
+                  ["ya", "Hadir"],
+                  ["tidak", "Tidak hadir"],
+                ] as const
+              ).map(([value, label], i) => (
+                <label
+                  key={value}
+                  className={`flex min-h-12 cursor-pointer items-center justify-center rounded-[var(--radius-field)] border text-base font-medium transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${
+                    form.hadir === value ? "border-ink bg-ink text-paper" : "border-rule bg-paper hover:border-ink/40"
+                  }`}
+                >
+                  <input
+                    id={i === 0 ? `${ids}-hadir` : undefined}
+                    type="radio"
+                    name="hadir"
+                    value={value}
+                    checked={form.hadir === value}
+                    onChange={() => update("hadir", value)}
+                    className="sr-only"
+                  />
+                  {label}
+                </label>
+              ))}
             </div>
-            <p className="mt-2 text-xs text-ink-muted">Maksimal {MAX_PARTY_SIZE} orang, termasuk kamu.</p>
-          </div>
-        )}
+            {errors.hadir && (
+              <p id={`${ids}-hadir-error`} className="mt-2 text-sm text-danger">
+                {errors.hadir}
+              </p>
+            )}
+          </fieldset>
 
-        <div>
-          <label htmlFor={`${ids}-ucapan`} className="eyebrow text-ink-muted">
-            Ucapan & doa <span className="normal-case tracking-normal">(opsional)</span>
-          </label>
-          <textarea
-            id={`${ids}-ucapan`}
-            rows={4}
-            value={form.ucapan}
-            onChange={(e) => update("ucapan", e.target.value)}
-            aria-invalid={Boolean(errors.ucapan)}
-            aria-describedby={`${ids}-ucapan-count${errors.ucapan ? ` ${ids}-ucapan-error` : ""}`}
-            className="field resize-none leading-relaxed"
-            placeholder="Tulis doa terbaikmu untuk kami"
-          />
-          <div className="mt-2 flex justify-between gap-4 text-xs">
-            <p id={`${ids}-ucapan-error`} className="text-danger">
-              {errors.ucapan}
-            </p>
-            <p id={`${ids}-ucapan-count`} className={remaining < 0 ? "text-danger" : "text-ink-muted"}>
-              {remaining} karakter tersisa
-            </p>
-          </div>
-        </div>
-
-        {serverError && (
-          <p role="alert" className="border-l-2 border-danger pl-4 text-sm text-danger">
-            {serverError}
-          </p>
-        )}
-
-        <div className="space-y-3">
-          <button type="submit" disabled={sending} aria-busy={sending} className="btn-solid w-full">
-            {sending ? "Mengirim…" : "Kirim konfirmasi"}
-          </button>
-          {editing && lastStatus && (
-            <button type="button" onClick={() => setEditing(false)} className="btn w-full text-ink-muted">
-              Batal
-            </button>
+          {form.hadir === "ya" && (
+            <div>
+              <p id={`${ids}-jumlah-label`} className="label">
+                Jumlah orang
+              </p>
+              <div className="flex items-center gap-4" role="group" aria-labelledby={`${ids}-jumlah-label`}>
+                <button
+                  type="button"
+                  onClick={() => update("jumlah", Math.max(1, form.jumlah - 1))}
+                  disabled={form.jumlah <= 1}
+                  aria-label="Kurangi"
+                  className="flex size-12 items-center justify-center rounded-full border border-rule bg-paper transition-colors duration-150 hover:border-ink/40 disabled:opacity-40"
+                >
+                  <Minus />
+                </button>
+                <output aria-live="polite" className="w-8 text-center font-display text-3xl tabular-nums">
+                  {form.jumlah}
+                </output>
+                <button
+                  type="button"
+                  onClick={() => update("jumlah", Math.min(MAX_PARTY_SIZE, form.jumlah + 1))}
+                  disabled={form.jumlah >= MAX_PARTY_SIZE}
+                  aria-label="Tambah"
+                  className="flex size-12 items-center justify-center rounded-full border border-rule bg-paper transition-colors duration-150 hover:border-ink/40 disabled:opacity-40"
+                >
+                  <Plus />
+                </button>
+              </div>
+              <p className="mt-2 text-sm text-ink-soft">Maksimal {MAX_PARTY_SIZE} orang, termasuk kamu.</p>
+            </div>
           )}
-        </div>
-      </form>
+
+          <div>
+            <label htmlFor={`${ids}-ucapan`} className="label">
+              Ucapan dan doa <span className="font-normal text-ink-soft">(opsional)</span>
+            </label>
+            <textarea
+              id={`${ids}-ucapan`}
+              rows={4}
+              value={form.ucapan}
+              onChange={(e) => update("ucapan", e.target.value)}
+              aria-invalid={Boolean(errors.ucapan)}
+              aria-describedby={`${ids}-ucapan-count${errors.ucapan ? ` ${ids}-ucapan-error` : ""}`}
+              className="field resize-none leading-relaxed"
+              placeholder="Tulis doa terbaikmu untuk kami"
+            />
+            <div className="mt-2 flex justify-between gap-4 text-sm">
+              <p id={`${ids}-ucapan-error`} className="text-danger">
+                {errors.ucapan}
+              </p>
+              <p id={`${ids}-ucapan-count`} className={remaining < 0 ? "text-danger" : "text-ink-soft"}>
+                {remaining} karakter tersisa
+              </p>
+            </div>
+          </div>
+
+          {serverError && <Notice tone="error">{serverError}</Notice>}
+
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <button type="submit" disabled={sending} aria-busy={sending} className="btn-primary sm:min-w-56">
+              {sending ? "Mengirim…" : "Kirim konfirmasi"}
+            </button>
+            {editing && lastStatus && (
+              <button type="button" onClick={() => setEditing(false)} className="btn-secondary">
+                Batal
+              </button>
+            )}
+          </div>
+        </form>
       </>
     );
   }
 
   return (
-    <SplitSection
-      sectionId="rsvp"
-      id="rsvp-title"
-      index={index}
-      label={content.rsvp.label}
-      title={content.rsvp.title}
-      intro={content.rsvp.intro}
-      className="bg-paper"
-    >
-      <Reveal className="lg:max-w-xl">{body}</Reveal>
+    <SplitSection sectionId="rsvp" id="rsvp-title" title={content.rsvp.title} intro={content.rsvp.intro} className="bg-paper-shade">
+      <div className="lg:max-w-xl">{body}</div>
     </SplitSection>
   );
 }

@@ -1,20 +1,19 @@
 import { useEffect, useState } from "react";
 import { content } from "../content";
-import { ArrowRight } from "../components/Icons";
-import { formatNumericDate } from "../lib/format";
+import { formatDate } from "../lib/format";
 
 interface CoverProps {
   guestName: string | null;
   onOpen: () => void;
-  /** Called once the curtain has fully lifted, so the cover can unmount. */
+  /** Called once the cover has fully lifted, so it can unmount. */
   onClosed: () => void;
 }
 
 const firstEvent = content.events[0]!;
 
 /**
- * Full-screen typographic cover. Text-only on purpose: it paints instantly (fast LCP) and the
- * hero photo underneath is revealed when the curtain lifts.
+ * Full-screen cover set like the front of a printed card. Text only, so it paints instantly;
+ * opening lifts it away to reveal the hero photo underneath.
  */
 export function Cover({ guestName, onOpen, onClosed }: CoverProps) {
   const [lifting, setLifting] = useState(false);
@@ -23,7 +22,7 @@ export function Cover({ guestName, onOpen, onClosed }: CoverProps) {
   // Safety net: transitionend can be skipped (e.g. the tab was backgrounded mid-animation).
   useEffect(() => {
     if (!lifting) return;
-    const id = setTimeout(onClosed, 1600);
+    const id = setTimeout(onClosed, 1400);
     return () => clearTimeout(id);
   }, [lifting, onClosed]);
 
@@ -39,38 +38,32 @@ export function Cover({ guestName, onOpen, onClosed }: CoverProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="cover-names"
-      className={`fixed inset-0 z-50 overflow-hidden bg-ivory transition-transform duration-[1200ms] ease-curtain motion-reduce:transition-none ${
+      className={`fixed inset-0 z-50 overflow-hidden bg-paper transition-transform duration-1000 ease-standard motion-reduce:transition-none ${
         lifting ? "-translate-y-full" : ""
       }`}
       onTransitionEnd={(e) => e.target === e.currentTarget && lifting && onClosed()}
     >
-      <div
-        className={`mx-auto flex h-full max-w-[480px] flex-col lg:max-w-[640px] items-center px-8 pt-[max(3.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))] text-center transition-opacity duration-500 ${
-          lifting ? "opacity-0" : ""
-        }`}
-      >
-        <p className="eyebrow text-ink-muted">{content.cover.eyebrow}</p>
+      <div className="mx-auto flex h-full max-w-[560px] flex-col items-center px-8 pt-[max(3.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))] text-center">
+        <p className="text-sm text-ink-soft">{content.cover.kicker}</p>
 
         <div className="flex flex-1 flex-col items-center justify-center">
-          <h1 id="cover-names" className="font-display leading-[0.86] font-light italic">
-            <span className="block text-[clamp(4rem,22vw,6.5rem)] lg:text-[clamp(6.5rem,11vh,9rem)]">{content.groom.nickname}</span>
-            <span className="my-1 block text-[clamp(2.5rem,12vw,3.5rem)] text-accent lg:text-[clamp(3.5rem,6vh,5rem)]">&amp;</span>
-            <span className="block text-[clamp(4rem,22vw,6.5rem)] lg:text-[clamp(6.5rem,11vh,9rem)]">{content.bride.nickname}</span>
+          <h1 id="cover-names" className="font-display leading-[0.95] font-normal">
+            <span className="block text-[clamp(3.75rem,19vw,6rem)] lg:text-[clamp(6rem,11vh,8rem)]">{content.groom.nickname}</span>
+            <span className="my-2 block text-[clamp(1.75rem,8vw,2.5rem)] text-ink-soft lg:my-3">&amp;</span>
+            <span className="block text-[clamp(3.75rem,19vw,6rem)] lg:text-[clamp(6rem,11vh,8rem)]">{content.bride.nickname}</span>
           </h1>
-          <p className="mt-8 font-display text-lg tracking-[0.2em] text-ink-muted">{formatNumericDate(firstEvent.start)}</p>
+          <p className="mt-8 text-base text-ink-soft">{formatDate(firstEvent.start)}</p>
         </div>
 
         <div className="w-full">
-          <div className="mx-auto mb-6 h-px w-12 bg-line" aria-hidden />
-          <p className="text-sm text-ink-muted">{content.cover.salutation}</p>
+          <p className="text-sm text-ink-soft">{content.cover.salutation}</p>
           {/* key re-triggers the fade when the real name replaces the generic greeting */}
-          <p key={name} className="animate-[fade-in_600ms_ease-out] mt-2 font-display text-[1.75rem] leading-tight text-balance" aria-live="polite">
+          <p key={name} className="mt-2 animate-[fade-in_300ms_ease-out] font-display text-[1.75rem] leading-tight text-balance" aria-live="polite">
             {name}
           </p>
-          <p className="mx-auto mt-3 max-w-[30ch] text-xs leading-relaxed text-ink-muted">{content.cover.note}</p>
-          <button type="button" onClick={open} className="btn-solid mt-8 w-full lg:mx-auto lg:max-w-sm">
+          <p className="mx-auto mt-3 max-w-[32ch] text-sm leading-relaxed text-ink-soft">{content.cover.note}</p>
+          <button type="button" onClick={open} className="btn-primary mt-8 w-full sm:w-auto sm:min-w-64">
             {content.cover.openButton}
-            <ArrowRight />
           </button>
         </div>
       </div>

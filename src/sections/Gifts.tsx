@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { content, type GiftAccount } from "../content";
 import { Check, Copy } from "../components/Icons";
-import { Reveal } from "../components/Reveal";
 import { SplitSection } from "../components/SplitSection";
 import { copyText } from "../lib/clipboard";
 
@@ -21,18 +20,18 @@ function AccountCard({ account }: { account: GiftAccount }) {
   };
 
   return (
-    <li className="bg-ivory p-7 md:odd:last:col-span-2 lg:p-9">
-      <p className="eyebrow text-ink-muted">{account.provider}</p>
+    <li className="rounded-[var(--radius-card)] bg-paper p-7 lg:p-8">
+      <p className="text-sm font-semibold">{account.provider}</p>
       {/* select-all: long-pressing selects the whole number when copying is blocked */}
-      <p className="mt-3 font-display text-[1.875rem] leading-none tracking-wide lining-nums tabular-nums select-all">
+      <p className="mt-2 font-display text-[1.75rem] leading-tight tabular-nums select-all">
         {groupDigits(account.number)}
       </p>
-      <p className="mt-2 text-sm text-ink-muted">a.n. {account.holder}</p>
-      <button type="button" onClick={copy} className="btn-outline mt-5 w-full">
+      <p className="mt-1 text-base text-ink-soft">a.n. {account.holder}</p>
+      <button type="button" onClick={copy} className="btn-secondary mt-5">
         {state === "copied" ? <Check /> : <Copy />}
         {state === "copied" ? "Tersalin" : "Salin nomor"}
       </button>
-      <p className="mt-2 min-h-5 text-center text-xs text-ink-muted" aria-live="polite">
+      <p className="mt-2 min-h-5 text-sm text-ink-soft" aria-live="polite">
         {state === "failed" && "Tidak bisa menyalin otomatis. Tekan lama nomor di atas untuk menyalin."}
         {state === "copied" && <span className="sr-only">Nomor {account.provider} tersalin</span>}
       </p>
@@ -40,24 +39,19 @@ function AccountCard({ account }: { account: GiftAccount }) {
   );
 }
 
-export function Gifts({ index }: { index: number }) {
+export function Gifts() {
   return (
     <SplitSection
       id="gifts-title"
-      index={index}
-      label={content.gifts.label}
       title={content.gifts.title}
       intro={content.gifts.intro}
-      className="bg-paper"
+      className="bg-paper-shade"
     >
-      <Reveal>
-        {/* gap-px over a line-colored background draws hairlines between the cards */}
-        <ul className="grid gap-px border border-line bg-line md:grid-cols-2">
-          {content.gifts.accounts.map((account) => (
-            <AccountCard key={`${account.provider}-${account.number}`} account={account} />
-          ))}
-        </ul>
-      </Reveal>
+      <ul className="grid gap-4 md:grid-cols-2">
+        {content.gifts.accounts.map((account) => (
+          <AccountCard key={`${account.provider}-${account.number}`} account={account} />
+        ))}
+      </ul>
     </SplitSection>
   );
 }

@@ -1,19 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { content } from "../content";
 import { ArrowLeft, ArrowRight } from "../components/Icons";
-import { Reveal } from "../components/Reveal";
 import { SplitSection } from "../components/SplitSection";
 import { ApiError, fetchWishes, WISHES_PAGE_SIZE } from "../lib/api";
 import { formatRelative } from "../lib/format";
 import type { WishesPage } from "../lib/types";
 
 interface WishesProps {
-  index: number;
   /** Increment to reload from page 1 (e.g. after an RSVP with a wish). */
   refreshKey: number;
 }
 
-export function Wishes({ index, refreshKey }: WishesProps) {
+export function Wishes({ refreshKey }: WishesProps) {
   const [page, setPage] = useState(1);
   const [data, setData] = useState<WishesPage | null>(null);
   const [loading, setLoading] = useState(true);
@@ -46,62 +44,58 @@ export function Wishes({ index, refreshKey }: WishesProps) {
   return (
     <SplitSection
       id="wishes-title"
-      index={index}
-      label={content.wishes.label}
       title={content.wishes.title}
       intro={data && data.total > 0 ? `${data.total} ucapan` : undefined}
     >
-      <Reveal>
       <div ref={listRef} className="scroll-mt-8 lg:scroll-mt-24" aria-busy={loading}>
         {error ? (
-          <div className="border-l-2 border-danger pl-4" role="alert">
-            <p className="text-sm text-danger">{error}</p>
-            <button type="button" onClick={() => setRetry((n) => n + 1)} className="link-underline mt-2 min-h-11 text-sm">
+          <div className="rounded-[var(--radius-card)] bg-danger/8 p-5 text-danger" role="alert">
+            <p className="text-base">{error}</p>
+            <button type="button" onClick={() => setRetry((n) => n + 1)} className="text-link mt-2 flex min-h-11 items-center text-sm">
               Coba lagi
             </button>
           </div>
         ) : !data && loading ? (
-          <ul className="divide-y divide-line border-y border-line" aria-label="Memuat ucapan">
+          <ul className="space-y-8" aria-label="Memuat ucapan">
             {[0, 1, 2].map((i) => (
-              <li key={i} className="space-y-3 py-6">
-                <div className="h-5 w-1/3 animate-pulse bg-line/70" />
-                <div className="h-3 w-full animate-pulse bg-line/50" />
-                <div className="h-3 w-2/3 animate-pulse bg-line/50" />
+              <li key={i} className="space-y-3">
+                <div className="h-4 w-1/3 rounded bg-paper-shade" />
+                <div className="h-3 w-full rounded bg-paper-shade" />
+                <div className="h-3 w-2/3 rounded bg-paper-shade" />
               </li>
             ))}
           </ul>
         ) : data && data.items.length === 0 ? (
-          <p className="font-display text-xl text-ink-muted italic">{content.wishes.empty}</p>
+          <p className="text-base text-ink-soft">{content.wishes.empty}</p>
         ) : (
-          <ul className={`divide-y divide-line border-y border-line transition-opacity ${loading ? "opacity-50" : ""}`}>
+          <ul className={`space-y-8 transition-opacity duration-150 lg:space-y-10 ${loading ? "opacity-50" : ""}`}>
             {data?.items.map((wish, i) => (
-              <li key={`${wish.waktu}-${i}`} className="py-6 lg:py-8">
+              <li key={`${wish.waktu}-${i}`}>
                 <div className="flex items-baseline justify-between gap-4">
-                  <p className="font-display text-xl leading-tight lg:text-2xl">{wish.nama}</p>
+                  <p className="font-semibold">{wish.nama}</p>
                   {wish.waktu && (
-                    <time dateTime={wish.waktu} className="shrink-0 text-xs text-ink-muted">
+                    <time dateTime={wish.waktu} className="shrink-0 text-sm text-ink-soft">
                       {formatRelative(wish.waktu)}
                     </time>
                   )}
                 </div>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed break-words whitespace-pre-line text-ink-muted lg:text-base">{wish.ucapan}</p>
+                <p className="mt-1.5 text-base leading-relaxed break-words whitespace-pre-line text-ink-soft">{wish.ucapan}</p>
               </li>
             ))}
           </ul>
         )}
       </div>
-      </Reveal>
 
       {totalPages > 1 && !error && (
-        <nav aria-label="Halaman ucapan" className="mt-8 flex items-center justify-between">
-          <button type="button" onClick={() => goTo(page - 1)} disabled={page <= 1 || loading} className="btn px-0 disabled:opacity-30">
-            <ArrowLeft /> Baru
+        <nav aria-label="Halaman ucapan" className="mt-10 flex items-center justify-between gap-3">
+          <button type="button" onClick={() => goTo(page - 1)} disabled={page <= 1 || loading} className="btn-secondary px-5">
+            <ArrowLeft /> Lebih baru
           </button>
-          <p className="text-sm text-ink-muted tabular-nums">
-            {page} / {totalPages}
+          <p className="text-sm text-ink-soft tabular-nums">
+            {page} dari {totalPages}
           </p>
-          <button type="button" onClick={() => goTo(page + 1)} disabled={page >= totalPages || loading} className="btn px-0 disabled:opacity-30">
-            Lama <ArrowRight />
+          <button type="button" onClick={() => goTo(page + 1)} disabled={page >= totalPages || loading} className="btn-secondary px-5">
+            Lebih lama <ArrowRight />
           </button>
         </nav>
       )}

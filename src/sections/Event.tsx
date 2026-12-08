@@ -1,67 +1,52 @@
 import { content, type EventInfo } from "../content";
-import { Calendar, MapPin } from "../components/Icons";
-import { Reveal } from "../components/Reveal";
+import { MapPin } from "../components/Icons";
 import { SectionTitle } from "../components/SectionTitle";
 import { googleCalendarUrl, icsDataUrl } from "../lib/calendar";
-import { formatDay, formatMonthYear, formatTimeRange, formatWeekday } from "../lib/format";
+import { formatDate, formatTimeRange } from "../lib/format";
 
 function EventCard({ event }: { event: EventInfo }) {
   return (
-    <article className="border-t border-ink pt-8 lg:pt-10">
-      <h3 className="font-display text-[2rem] leading-none italic lg:text-[2.5rem]">{event.title}</h3>
+    <article className="rounded-[var(--radius-card)] bg-paper-shade p-7 lg:p-10">
+      <h3 className="font-display text-[2rem] leading-tight font-medium lg:text-[2.5rem]">{event.title}</h3>
 
-      <div className="mt-8 grid grid-cols-[auto_1fr] items-center gap-6">
-        <p className="font-display text-[5.5rem] leading-[0.8] font-light lining-nums lg:text-[7rem]">{formatDay(event.start)}</p>
-        <div className="border-l border-line pl-6">
-          <p className="eyebrow text-accent">{formatWeekday(event.start)}</p>
-          <p className="mt-1.5 font-display text-xl">{formatMonthYear(event.start)}</p>
-          <p className="mt-1 text-sm text-ink-muted">{formatTimeRange(event.start, event.end)}</p>
+      <dl className="mt-6 space-y-4 text-base">
+        <div>
+          <dt className="sr-only">Tanggal</dt>
+          <dd className="font-medium">{formatDate(event.start)}</dd>
+          <dd className="text-ink-soft">{formatTimeRange(event.start, event.end)}</dd>
         </div>
-      </div>
+        <div>
+          <dt className="sr-only">Tempat</dt>
+          <dd className="font-medium">{event.venue}</dd>
+          <dd className="leading-relaxed text-ink-soft">{event.address}</dd>
+        </div>
+      </dl>
 
-      <div className="mt-8">
-        <p className="font-medium">{event.venue}</p>
-        <p className="mt-1 text-sm leading-relaxed text-ink-muted">{event.address}</p>
-      </div>
-
-      <div className="mt-7 flex flex-col gap-3 lg:mt-9">
-        <a href={event.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-outline">
-          <MapPin />
-          Petunjuk Arah
+      <a href={event.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-8 w-full sm:w-auto">
+        <MapPin />
+        Buka di Google Maps
+      </a>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 text-sm text-ink-soft">
+        <span>Simpan ke kalender:</span>
+        <a href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer" className="text-link inline-flex min-h-11 items-center text-ink">
+          Google
         </a>
-        <div className="flex flex-wrap items-center justify-center gap-x-2 text-sm text-ink-muted">
-          <Calendar />
-          <span>Simpan ke kalender:</span>
-          <a href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex min-h-11 items-center text-ink">
-            Google
-          </a>
-          <span aria-hidden>·</span>
-          <a href={icsDataUrl(event)} download={`${event.id}.ics`} className="link-underline inline-flex min-h-11 items-center text-ink">
-            Apple / Outlook
-          </a>
-        </div>
+        <a href={icsDataUrl(event)} download={`${event.id}.ics`} className="text-link inline-flex min-h-11 items-center text-ink">
+          Apple / Outlook
+        </a>
       </div>
     </article>
   );
 }
 
-export function Event({ index }: { index: number }) {
+export function Event() {
   return (
-    <section aria-labelledby="event-title" className="py-24 lg:py-36">
+    <section aria-labelledby="event-title" className="py-20 lg:py-32">
       <div className="page">
-        <SectionTitle
-          index={index}
-          id="event-title"
-          label={content.eventSection.label}
-          title={content.eventSection.title}
-          intro={content.eventSection.intro}
-        />
-        {/* Desktop: akad and resepsi side by side, like two columns of a programme. */}
-        <div className="mt-14 space-y-16 md:grid md:grid-cols-2 md:gap-x-12 md:space-y-0 lg:mt-20 lg:gap-x-20">
-          {content.events.map((event, i) => (
-            <Reveal key={event.id} delay={i * 0.1}>
-              <EventCard event={event} />
-            </Reveal>
+        <SectionTitle id="event-title" title={content.eventSection.title} intro={content.eventSection.intro} />
+        <div className="mt-10 grid gap-4 md:grid-cols-2 md:gap-6 lg:mt-14">
+          {content.events.map((event) => (
+            <EventCard key={event.id} event={event} />
           ))}
         </div>
       </div>

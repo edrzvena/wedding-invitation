@@ -43,7 +43,7 @@ export interface GiftAccount {
 
 export const content = {
   meta: {
-    title: "The Wedding of Raka & Nadia", // PLACEHOLDER
+    title: "Pernikahan Raka & Nadia", // PLACEHOLDER
     /** Used for the page description and the WhatsApp preview (the date is prepended automatically). */
     description: "Dengan penuh syukur, kami mengundang Anda untuk hadir di hari bahagia kami.",
     timeZone: "Asia/Jakarta",
@@ -70,11 +70,11 @@ export const content = {
   } satisfies Person as Person,
 
   cover: {
-    eyebrow: "The Wedding of",
+    kicker: "Undangan pernikahan",
     salutation: "Kepada Yth.",
     fallbackGuest: "Bapak/Ibu/Saudara/i",
     note: "Mohon maaf apabila ada kesalahan penulisan nama dan gelar.",
-    openButton: "Buka Undangan",
+    openButton: "Buka undangan",
   },
 
   // PLACEHOLDER: opening verse or quote.
@@ -84,8 +84,7 @@ export const content = {
   },
 
   couple: {
-    label: "Mempelai",
-    title: "Dua nama, satu cerita",
+    title: "Kedua mempelai",
     intro:
       "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:",
   },
@@ -93,8 +92,7 @@ export const content = {
   // PLACEHOLDER: 3–5 moments. Photos: assets/photos/story/1.jpg, 2.jpg, … (same order).
   story: {
     enabled: true,
-    label: "Cerita Kami",
-    title: "Sebelum hari ini",
+    title: "Cerita kami",
     items: [
       {
         date: "Maret 2019",
@@ -115,15 +113,13 @@ export const content = {
   },
 
   countdown: {
-    label: "Menuju Hari H",
-    title: "Hitung mundur",
+    title: "Menuju hari pernikahan",
     ongoing: "Acara sedang berlangsung",
     finished: "Acara telah berlangsung. Terima kasih atas doa dan kehadirannya.",
   },
 
   eventSection: {
-    label: "Acara",
-    title: "Waktu & tempat",
+    title: "Akad & resepsi",
     intro: "Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.",
   },
 
@@ -131,7 +127,7 @@ export const content = {
   events: [
     {
       id: "akad",
-      title: "Akad Nikah",
+      title: "Akad nikah",
       start: "2027-05-15T08:00:00+07:00",
       end: "2027-05-15T10:00:00+07:00",
       venue: "Masjid Raya Bintaro Jaya",
@@ -150,12 +146,10 @@ export const content = {
   ] satisfies EventInfo[] as EventInfo[],
 
   gallery: {
-    label: "Galeri",
-    title: "Potret kami",
+    title: "Galeri",
   },
 
   rsvp: {
-    label: "RSVP",
     title: "Konfirmasi kehadiran",
     intro: "Bantu kami mempersiapkan hari bahagia dengan mengisi konfirmasi di bawah ini.",
     /**
@@ -169,15 +163,13 @@ export const content = {
   },
 
   wishes: {
-    label: "Ucapan",
-    title: "Doa & ucapan",
+    title: "Ucapan & doa",
     empty: "Belum ada ucapan. Jadilah yang pertama mengirim doa untuk kami.",
   },
 
   // PLACEHOLDER: real account numbers. Set enabled: false to hide the section.
   gifts: {
     enabled: true,
-    label: "Tanda Kasih",
     title: "Amplop digital",
     intro:
       "Doa restu Anda adalah hadiah terindah bagi kami. Namun apabila ingin memberikan tanda kasih, Anda dapat mengirimkannya melalui:",
