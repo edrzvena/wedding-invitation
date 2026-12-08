@@ -3,7 +3,7 @@ interface MusicToggleProps {
   onToggle: () => void;
 }
 
-/** Floating play/pause button, pinned to the bottom-right corner of the centered card. */
+/** Floating play/pause button in the bottom-right corner. */
 export function MusicToggle({ playing, onToggle }: MusicToggleProps) {
   return (
     <button
@@ -11,7 +11,7 @@ export function MusicToggle({ playing, onToggle }: MusicToggleProps) {
       onClick={onToggle}
       aria-pressed={playing}
       aria-label={playing ? "Jeda musik" : "Putar musik"}
-      className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,calc(50vw-240px+1.25rem))] z-40 flex size-12 items-center justify-center rounded-full border border-ink/10 bg-ivory/90 text-ink shadow-[0_6px_24px_rgba(43,43,43,0.12)] backdrop-blur transition-colors hover:text-accent"
+      className="fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 lg:right-8 lg:bottom-8 flex size-12 items-center justify-center rounded-full border border-ink/10 bg-ivory/90 text-ink shadow-[0_6px_24px_rgba(43,43,43,0.12)] backdrop-blur transition-colors hover:text-accent"
     >
       <span className="flex h-4 items-end gap-[3px]" aria-hidden>
         {[0.9, 0.5, 1, 0.65].map((h, i) => (

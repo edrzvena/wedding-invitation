@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { content, type GiftAccount } from "../content";
 import { Check, Copy } from "../components/Icons";
 import { Reveal } from "../components/Reveal";
-import { SectionTitle } from "../components/SectionTitle";
+import { SplitSection } from "../components/SplitSection";
 import { copyText } from "../lib/clipboard";
 
 /** "1234567890" → "1234 5678 90" for reading; the raw number is what gets copied. */
@@ -21,7 +21,7 @@ function AccountCard({ account }: { account: GiftAccount }) {
   };
 
   return (
-    <li className="border-t border-line py-7 first:border-t-0 first:pt-0">
+    <li className="bg-ivory p-7 md:odd:last:col-span-2 lg:p-9">
       <p className="eyebrow text-ink-muted">{account.provider}</p>
       {/* select-all: long-pressing selects the whole number when copying is blocked */}
       <p className="mt-3 font-display text-[1.875rem] leading-none tracking-wide lining-nums tabular-nums select-all">
@@ -42,16 +42,22 @@ function AccountCard({ account }: { account: GiftAccount }) {
 
 export function Gifts({ index }: { index: number }) {
   return (
-    <section aria-labelledby="gifts-title" className="bg-paper px-7 py-24">
-      <SectionTitle index={index} id="gifts-title" label={content.gifts.label} title={content.gifts.title} />
+    <SplitSection
+      id="gifts-title"
+      index={index}
+      label={content.gifts.label}
+      title={content.gifts.title}
+      intro={content.gifts.intro}
+      className="bg-paper"
+    >
       <Reveal>
-        <p className="mt-6 mb-12 max-w-[34ch] text-[0.9375rem] leading-relaxed text-ink-muted">{content.gifts.intro}</p>
-        <ul className="border border-line bg-ivory p-7">
+        {/* gap-px over a line-colored background draws hairlines between the cards */}
+        <ul className="grid gap-px border border-line bg-line md:grid-cols-2">
           {content.gifts.accounts.map((account) => (
             <AccountCard key={`${account.provider}-${account.number}`} account={account} />
           ))}
         </ul>
       </Reveal>
-    </section>
+    </SplitSection>
   );
 }

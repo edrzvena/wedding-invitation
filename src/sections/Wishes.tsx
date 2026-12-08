@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { content } from "../content";
 import { ArrowLeft, ArrowRight } from "../components/Icons";
 import { Reveal } from "../components/Reveal";
-import { SectionTitle } from "../components/SectionTitle";
+import { SplitSection } from "../components/SplitSection";
 import { ApiError, fetchWishes, WISHES_PAGE_SIZE } from "../lib/api";
 import { formatRelative } from "../lib/format";
 import type { WishesPage } from "../lib/types";
@@ -44,12 +44,15 @@ export function Wishes({ index, refreshKey }: WishesProps) {
   };
 
   return (
-    <section aria-labelledby="wishes-title" className="px-7 py-24">
-      <SectionTitle index={index} id="wishes-title" label={content.wishes.label} title={content.wishes.title} />
-      {data && data.total > 0 && <p className="mt-4 text-sm text-ink-muted">{data.total} ucapan</p>}
-
+    <SplitSection
+      id="wishes-title"
+      index={index}
+      label={content.wishes.label}
+      title={content.wishes.title}
+      intro={data && data.total > 0 ? `${data.total} ucapan` : undefined}
+    >
       <Reveal>
-      <div ref={listRef} className="mt-10 scroll-mt-8" aria-busy={loading}>
+      <div ref={listRef} className="scroll-mt-8 lg:scroll-mt-24" aria-busy={loading}>
         {error ? (
           <div className="border-l-2 border-danger pl-4" role="alert">
             <p className="text-sm text-danger">{error}</p>
@@ -72,16 +75,16 @@ export function Wishes({ index, refreshKey }: WishesProps) {
         ) : (
           <ul className={`divide-y divide-line border-y border-line transition-opacity ${loading ? "opacity-50" : ""}`}>
             {data?.items.map((wish, i) => (
-              <li key={`${wish.waktu}-${i}`} className="py-6">
+              <li key={`${wish.waktu}-${i}`} className="py-6 lg:py-8">
                 <div className="flex items-baseline justify-between gap-4">
-                  <p className="font-display text-xl leading-tight">{wish.nama}</p>
+                  <p className="font-display text-xl leading-tight lg:text-2xl">{wish.nama}</p>
                   {wish.waktu && (
                     <time dateTime={wish.waktu} className="shrink-0 text-xs text-ink-muted">
                       {formatRelative(wish.waktu)}
                     </time>
                   )}
                 </div>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed break-words whitespace-pre-line text-ink-muted">{wish.ucapan}</p>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed break-words whitespace-pre-line text-ink-muted lg:text-base">{wish.ucapan}</p>
               </li>
             ))}
           </ul>
@@ -102,6 +105,6 @@ export function Wishes({ index, refreshKey }: WishesProps) {
           </button>
         </nav>
       )}
-    </section>
+    </SplitSection>
   );
 }
