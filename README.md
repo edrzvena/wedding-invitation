@@ -11,7 +11,7 @@ Single-page digital wedding invitation with personal guest links, RSVP, and a wi
 ```
 src/
   content.ts          all invitation copy & event data (edit here)
-  sections/           Cover, Hero, Couple, Countdown, Event, Gallery, Rsvp, Wishes, Closing
+  sections/           Cover, Hero, Couple, Story, Countdown, Event, Gallery, Rsvp, Wishes, Gifts, Closing
   components/         Picture, SectionTitle, Reveal, MusicToggle, Icons
   lib/api.ts          fetchGuest, fetchWishes, postRsvp
   lib/mockApi.ts      in-memory API used when VITE_API_URL is empty
@@ -26,7 +26,8 @@ public/fonts/         self-hosted Cormorant Garamond & Instrument Sans (OFL)
 
 ## Editing the invitation
 
-1. **Text & event data:** edit `src/content.ts` (names, parents, dates, venues, quote, copy).
+1. **Text & event data:** edit `src/content.ts` (names, parents, dates, venues, quote, love story,
+   gift accounts, copy). The love story and digital envelope can be hidden with `enabled: false`.
    The page title and WhatsApp preview tags in `index.html` are filled from it automatically.
 2. **Photos:** put the originals in `assets/photos/` (see the README there) and run `npm run images`.
    This writes responsive WebP files to `public/images/`, `public/og.jpg` (WhatsApp preview with the
