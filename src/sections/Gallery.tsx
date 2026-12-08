@@ -6,41 +6,9 @@ import { SectionTitle } from "../components/SectionTitle";
 import { images } from "../lib/images";
 
 const photos = images.gallery;
-const captions = content.gallery.captions;
-interface Slot {
-  className: string;
-  /** Rendered width on desktop, for `sizes`. */
-  size: string;
-}
-
-/**
- * Desktop: photos go in rows of two at unequal widths, decided by their shape so nothing ends up
- * oversized or postage-stamp small. Landscape beside portrait: the landscape one gets 7 columns and
- * the portrait 4, bottoms aligned. Two of the same shape: 5 + 5, the second dropped lower, shifting
- * left and right on alternate rows. A photo left on its own sits off-centre.
- */
-function desktopSlots(): Slot[] {
-  const landscape = (i: number) => photos[i]!.width > photos[i]!.height;
-  const slots: Slot[] = [];
-  for (let i = 0, row = 0; i < photos.length; i += 2, row++) {
-    if (i + 1 >= photos.length) {
-      slots.push({ className: "lg:col-span-5 lg:col-start-4", size: "500px" });
-    } else if (landscape(i) && !landscape(i + 1)) {
-      slots.push({ className: "lg:col-span-7 lg:self-end", size: "700px" });
-      slots.push({ className: "lg:col-span-4 lg:col-start-9 lg:self-end", size: "400px" });
-    } else if (!landscape(i) && landscape(i + 1)) {
-      slots.push({ className: "lg:col-span-4 lg:self-end", size: "400px" });
-      slots.push({ className: "lg:col-span-7 lg:col-start-6 lg:self-end", size: "700px" });
-    } else {
-      const shift = row % 2 === 1;
-      slots.push({ className: `lg:col-span-5 ${shift ? "lg:col-start-1" : "lg:col-start-2"} lg:self-start`, size: "500px" });
-      slots.push({ className: `lg:col-span-5 ${shift ? "lg:col-start-7" : "lg:col-start-8"} lg:self-start lg:mt-32`, size: "500px" });
-    }
-  }
-  return slots;
-}
-
-const DESKTOP_SLOTS = desktopSlots();
+/** The first landscape photo opens the gallery full width; the rest follow in a tidy grid. */
+const leadIndex = Math.max(0, photos.findIndex((p) => p.width > p.height));
+const rest = photos.map((_, i) => i).filter((i) => i !== leadIndex);
 const alt = (i: number) => `Foto galeri ${i + 1} dari ${photos.length}`;
 
 function Lightbox({ index, onChange, onClose }: { index: number; onChange: (i: number) => void; onClose: () => void }) {
@@ -92,7 +60,6 @@ function Lightbox({ index, onChange, onClose }: { index: number; onChange: (i: n
         <div className="flex items-center justify-between px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
           <p className="pl-2 text-sm text-paper/75 tabular-nums" aria-live="polite">
             {index + 1} dari {photos.length}
-            {captions[index] && <span className="ml-3 text-paper/60">{captions[index]}</span>}
           </p>
           <button type="button" onClick={onClose} aria-label="Tutup galeri" className={control}>
             <Close width={20} height={20} />
@@ -128,40 +95,29 @@ export function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
   if (photos.length === 0) return null;
 
+  const thumb = (i: number, className: string, sizes: string) => (
+    <button type="button" onClick={() => setOpen(i)} aria-label={`Perbesar ${alt(i).toLowerCase()}`} className="block w-full overflow-hidden">
+      <Picture image={photos[i]!} alt="" sizes={sizes} className={`w-full object-cover transition-opacity duration-150 hover:opacity-90 ${className}`} />
+    </button>
+  );
+
   return (
-    // Night background, like prints hung in a darkened room: the photos carry the light.
-    <section aria-labelledby="gallery-title" className="bg-night py-20 text-paper lg:py-32 [&_*:focus-visible]:outline-paper">
+    <section aria-labelledby="gallery-title" className="py-20 lg:py-32">
       <div className="page">
         <SectionTitle id="gallery-title" title={content.gallery.title} />
-        <p className="mt-4 text-base text-paper/60">{photos.length} foto</p>
       </div>
 
-      {/* Phones: every third photo runs full width at its own proportions, the rest sit in pairs.
-          Desktop: an editorial spread. Photos keep their own proportions and come in pairs of
-          unequal width (wide + narrow, then two offset mid-size), so no two rows look alike. */}
-      <ul className="page mt-10 grid grid-cols-2 gap-x-3 gap-y-8 lg:mt-16 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-24">
-        {photos.map((photo, i) => {
-          const wide = i % 3 === 0;
-          const slot = DESKTOP_SLOTS[i]!;
-          const caption = captions[i];
+      {/* One photo across the full width, then the rest at one shape in a straight grid:
+          a single column on phones, two large columns on wider screens. */}
+      <div className="mt-10 lg:mt-16">{thumb(leadIndex, "aspect-[4/5] sm:aspect-[16/9] lg:max-h-[88svh]", "100vw")}</div>
+
+      <ul className="page mt-3 grid gap-3 sm:mt-4 sm:grid-cols-2 sm:gap-4 lg:mt-6 lg:gap-6">
+        {rest.map((i, n) => {
+          // An odd one out at the end spans both columns instead of leaving a gap.
+          const last = n === rest.length - 1 && rest.length % 2 === 1;
           return (
-            <li key={photo.src} className={`${wide ? "col-span-2" : ""} ${slot.className}`}>
-              <figure>
-                <button
-                  type="button"
-                  onClick={() => setOpen(i)}
-                  aria-label={`Perbesar ${alt(i).toLowerCase()}`}
-                  className="block w-full overflow-hidden"
-                >
-                  <Picture
-                    image={photo}
-                    alt=""
-                    sizes={`(min-width: 1024px) ${slot.size}, ${wide ? "92vw" : "46vw"}`}
-                    className={`w-full object-cover transition-opacity duration-150 hover:opacity-90 lg:aspect-auto ${wide ? "aspect-auto" : "aspect-[3/4]"}`}
-                  />
-                </button>
-                {caption && <figcaption className="mt-3 text-sm text-paper/60">{caption}</figcaption>}
-              </figure>
+            <li key={photos[i]!.src} className={last ? "sm:col-span-2" : ""}>
+              {thumb(i, last ? "aspect-[4/5] sm:aspect-[3/2]" : "aspect-[4/5]", last ? "(min-width: 640px) 1240px, 100vw" : "(min-width: 640px) 50vw, 100vw")}
             </li>
           );
         })}

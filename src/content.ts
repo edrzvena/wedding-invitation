@@ -209,17 +209,6 @@ export const content = {
 
   gallery: {
     title: "Galeri",
-    /** PLACEHOLDER: short caption per photo, in the same order as assets/photos/gallery (place, year).
-     *  Leave an entry "" (or the list empty) for no caption. */
-    captions: [
-      "Bogor, 2025",
-      "Lembang, 2024",
-      "Kota Tua, 2024",
-      "Sentul, 2025",
-      "Anyer, 2023",
-      "Danau Toba, 2024",
-      "Bintaro, 2025",
-    ] as string[],
   },
 
   rsvp: {
