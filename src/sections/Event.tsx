@@ -1,5 +1,6 @@
 import { content, type EventInfo } from "../content";
 import { Calendar, MapPin } from "../components/Icons";
+import { Reveal } from "../components/Reveal";
 import { SectionTitle } from "../components/SectionTitle";
 import { googleCalendarUrl, icsDataUrl } from "../lib/calendar";
 import { formatDay, formatMonthYear, formatTimeRange, formatWeekday } from "../lib/format";
@@ -48,10 +49,14 @@ export function Event({ index }: { index: number }) {
   return (
     <section aria-labelledby="event-title" className="px-7 py-24">
       <SectionTitle index={index} id="event-title" label={content.eventSection.label} title={content.eventSection.title} />
-      <p className="mt-6 max-w-[34ch] text-[0.9375rem] leading-relaxed text-ink-muted">{content.eventSection.intro}</p>
+      <Reveal>
+        <p className="mt-6 max-w-[34ch] text-[0.9375rem] leading-relaxed text-ink-muted">{content.eventSection.intro}</p>
+      </Reveal>
       <div className="mt-14 space-y-16">
         {content.events.map((event) => (
-          <EventCard key={event.id} event={event} />
+          <Reveal key={event.id}>
+            <EventCard event={event} />
+          </Reveal>
         ))}
       </div>
     </section>

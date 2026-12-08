@@ -1,4 +1,5 @@
 import { content } from "../content";
+import { Reveal } from "../components/Reveal";
 import { SectionTitle } from "../components/SectionTitle";
 import { formatDate } from "../lib/format";
 import { useNow } from "../lib/useNow";
@@ -28,6 +29,7 @@ export function Countdown({ index }: { index: number }) {
       {remaining > 0 ? (
         // aria-hidden on the ticking digits: screen readers get one stable sentence instead of updates every second.
         <>
+          <Reveal>
           <div className="mt-10 grid grid-cols-4 divide-x divide-line" aria-hidden>
             {split(remaining).map(({ label, value }) => (
               <div key={label} className="flex flex-col items-center px-1">
@@ -38,6 +40,7 @@ export function Countdown({ index }: { index: number }) {
               </div>
             ))}
           </div>
+          </Reveal>
           <p className="sr-only">
             {`${split(remaining)[0]!.value} hari lagi menuju ${content.events[0]!.title.toLowerCase()}.`}
           </p>
