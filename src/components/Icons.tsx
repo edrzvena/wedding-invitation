@@ -63,3 +63,16 @@ export const Plus = (p: SVGProps<SVGSVGElement>) => (
     <path d="M12 5v14M5 12h14" />
   </svg>
 );
+
+export const Copy = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <rect x="8.5" y="8.5" width="12" height="12" rx="1" />
+    <path d="M15.5 8.5V4.5a1 1 0 0 0-1-1h-10a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h4" />
+  </svg>
+);
+
+export const Check = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M4.5 12.5l5 5 10-11" />
+  </svg>
+);

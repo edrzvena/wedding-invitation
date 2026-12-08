@@ -8,8 +8,10 @@ import { Cover } from "./sections/Cover";
 import { Closing } from "./sections/Closing";
 import { Event } from "./sections/Event";
 import { Gallery } from "./sections/Gallery";
+import { Gifts } from "./sections/Gifts";
 import { Hero } from "./sections/Hero";
 import { Rsvp } from "./sections/Rsvp";
+import { Story } from "./sections/Story";
 import { Wishes } from "./sections/Wishes";
 import { formatDate } from "./lib/format";
 import { images } from "./lib/images";
@@ -82,6 +84,7 @@ export default function App() {
         <main ref={mainRef} className="relative mx-auto max-w-[480px] overflow-x-clip bg-ivory shadow-[0_0_80px_rgba(43,43,43,0.08)]">
           <Hero opened={opened} />
           <Couple index={next()} />
+          {content.story.enabled && content.story.items.length > 0 && <Story index={next()} />}
           <Countdown index={next()} />
           <Event index={next()} />
           {hasGallery && <Gallery index={next()} />}
@@ -95,6 +98,7 @@ export default function App() {
             onSubmitted={(withWish) => withWish && setWishesKey((k) => k + 1)}
           />
           <Wishes index={next()} refreshKey={wishesKey} />
+          {content.gifts.enabled && content.gifts.accounts.length > 0 && <Gifts index={next()} />}
           <Closing />
         </main>
 

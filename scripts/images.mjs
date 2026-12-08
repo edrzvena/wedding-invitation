@@ -7,6 +7,7 @@
  *   assets/photos/groom.*  assets/photos/bride.*  profile photos
  *   assets/photos/og.*                             optional WhatsApp preview image (else cropped from hero)
  *   assets/photos/gallery/*                        up to 12 gallery photos, sorted by file name
+ *   assets/photos/story/1.*, 2.*, …                one photo per love-story moment in content.ts (optional)
  *
  * Missing photos are replaced with neutral placeholders so the layout can be reviewed early.
  * Usage: npm run images
@@ -32,6 +33,7 @@ const SINGLES = {
   bride: { widths: [400, 800], placeholder: [960, 1200], label: "Foto Mempelai Wanita" },
 };
 const GALLERY_WIDTHS = [480, 960, 1440];
+const STORY_WIDTHS = [480, 960];
 const GALLERY_PLACEHOLDERS = [
   [1200, 1600], [1200, 1200], [1200, 1500], [1600, 1200], [1200, 1600], [1200, 1200],
 ];
@@ -146,7 +148,7 @@ async function main() {
   await mkdir(OUT_DIR, { recursive: true });
   await mkdir(path.dirname(MANIFEST), { recursive: true });
 
-  const manifest = { gallery: [] };
+  const manifest = { gallery: [], story: [] };
   let heroBuffer;
   let seed = 0;
 
@@ -179,6 +181,18 @@ async function main() {
     manifest.gallery.push(entry);
   }
   console.log(`${gallerySources.length ? "✓" : "○ placeholder"}  gallery (${manifest.gallery.length})`);
+
+  // Love story: story/1.jpg belongs to the first moment in content.ts, story/2.jpg to the second, …
+  const storyDir = path.join(SRC_DIR, "story");
+  const moments = content.story.enabled ? content.story.items : [];
+  let realStory = 0;
+  for (const [i] of moments.entries()) {
+    const source = findSource(storyDir, String(i + 1));
+    if (source) realStory++;
+    const { buffer: _buffer, ...entry } = await processImage(`story-${i + 1}`, source, STORY_WIDTHS, [1200, 900, `Cerita ${i + 1}`, i + 1]);
+    manifest.story.push(entry);
+  }
+  if (moments.length) console.log(`${realStory === moments.length ? "✓" : "○ placeholder"}  story (${realStory}/${moments.length} photos)`);
 
   await writeOgImage(heroBuffer);
   console.log("✓  public/og.jpg (1200×630)");

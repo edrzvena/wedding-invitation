@@ -148,3 +148,27 @@ t("cached guest renders instantly on reload even with the API down", async () =>
   mode = "ok";
 });
 
+t("love story renders every moment from content.ts", async () => {
+  const p = await newPage();
+  await open(p, "?to=budi-santoso");
+  const items = p.locator('section[aria-labelledby="story-title"] li');
+  assert.equal(await items.count(), 3);
+  assert.match(await items.first().textContent(), /Maret 2019.*Pertama bertemu/);
+});
+
+t("gift account: 'Salin nomor' copies the raw number and confirms", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, permissions: ["clipboard-read", "clipboard-write"] });
+  const p = await ctx.newPage();
+  await wire(p);
+  await p.goto(`${APP}/?to=budi-santoso`, { waitUntil: "networkidle" });
+  await p.getByRole("button", { name: "Buka Undangan" }).click();
+  await p.waitForTimeout(1400);
+  const section = p.locator('section[aria-labelledby="gifts-title"]');
+  await section.scrollIntoViewIfNeeded();
+  await p.waitForTimeout(900);
+  assert.match(await section.textContent(), /1234 5678 90/);
+  const button = section.getByRole("button", { name: "Salin nomor" }).first();
+  await button.click();
+  await section.getByRole("button", { name: "Tersalin" }).waitFor();
+  assert.equal(await p.evaluate(() => navigator.clipboard.readText()), "1234567890");
+});

@@ -26,6 +26,21 @@ export interface EventInfo {
   mapsUrl: string;
 }
 
+export interface StoryMoment {
+  /** Free text, e.g. "Maret 2019" */
+  date: string;
+  title: string;
+  text: string;
+}
+
+export interface GiftAccount {
+  /** Bank or e-wallet name, e.g. "BCA", "GoPay" */
+  provider: string;
+  /** Account or phone number exactly as it should be copied. */
+  number: string;
+  holder: string;
+}
+
 export const content = {
   meta: {
     title: "The Wedding of Raka & Nadia", // PLACEHOLDER
@@ -73,6 +88,30 @@ export const content = {
     title: "Dua nama, satu cerita",
     intro:
       "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:",
+  },
+
+  // PLACEHOLDER: 3–5 moments. Photos: assets/photos/story/1.jpg, 2.jpg, … (same order).
+  story: {
+    enabled: true,
+    label: "Cerita Kami",
+    title: "Sebelum hari ini",
+    items: [
+      {
+        date: "Maret 2019",
+        title: "Pertama bertemu",
+        text: "Sebuah kelas desain di kampus mempertemukan kami. Tidak ada yang menyangka obrolan singkat soal tugas akan berlanjut sejauh ini.",
+      },
+      {
+        date: "Agustus 2021",
+        title: "Memutuskan bersama",
+        text: "Setelah dua tahun berteman, kami sepakat untuk melangkah lebih jauh dan saling menguatkan.",
+      },
+      {
+        date: "Desember 2025",
+        title: "Lamaran",
+        text: "Di hadapan kedua keluarga, kami mengikat janji untuk melanjutkan perjalanan ini ke jenjang pernikahan.",
+      },
+    ] satisfies StoryMoment[] as StoryMoment[],
   },
 
   countdown: {
@@ -132,6 +171,20 @@ export const content = {
     label: "Ucapan",
     title: "Doa & ucapan",
     empty: "Belum ada ucapan. Jadilah yang pertama mengirim doa untuk kami.",
+  },
+
+  // PLACEHOLDER: real account numbers. Set enabled: false to hide the section.
+  gifts: {
+    enabled: true,
+    label: "Tanda Kasih",
+    title: "Amplop digital",
+    intro:
+      "Doa restu Anda adalah hadiah terindah bagi kami. Namun apabila ingin memberikan tanda kasih, Anda dapat mengirimkannya melalui:",
+    accounts: [
+      { provider: "BCA", number: "1234567890", holder: "Raka Pradipta" },
+      { provider: "Mandiri", number: "1370012345678", holder: "Nadia Kirana" },
+      { provider: "GoPay", number: "081234567890", holder: "Nadia Kirana" },
+    ] satisfies GiftAccount[] as GiftAccount[],
   },
 
   closing: {
