@@ -28,6 +28,18 @@ function EventCard({ event }: { event: EventInfo }) {
         <dt className="sr-only">Tempat</dt>
         <dd className="mt-8 font-display text-[1.75rem] leading-tight lg:mt-10 lg:text-[2rem]">{event.venue}</dd>
         <dd className="mt-2 max-w-[40ch] text-base leading-relaxed text-ink-soft">{event.address}</dd>
+
+        {event.livestreamUrl && (
+          <>
+            <dt className="sr-only">Siaran langsung</dt>
+            <dd className="mt-5 text-base text-ink-soft">
+              Berhalangan hadir?{" "}
+              <a href={event.livestreamUrl} target="_blank" rel="noopener noreferrer" className="text-link text-ink">
+                Ikuti siaran langsung
+              </a>
+            </dd>
+          </>
+        )}
       </dl>
 
       <a href={event.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-8 w-full sm:w-auto">

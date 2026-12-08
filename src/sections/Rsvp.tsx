@@ -3,6 +3,7 @@ import { content } from "../content";
 import { Minus, Plus } from "../components/Icons";
 import { SplitSection } from "../components/SplitSection";
 import { ApiError, MAX_PARTY_SIZE, MAX_WISH_LENGTH, postRsvp } from "../lib/api";
+import { formatDate } from "../lib/format";
 import type { Attendance, Guest, RsvpStatus } from "../lib/types";
 
 interface RsvpProps {
@@ -292,7 +293,23 @@ export function Rsvp({ slug, guest, guestLoading, guestFailed, onRetryGuest, onS
   }
 
   return (
-    <SplitSection sectionId="rsvp" id="rsvp-title" title={content.rsvp.title} intro={content.rsvp.intro} className="bg-paper-shade">
+    <SplitSection
+      sectionId="rsvp"
+      id="rsvp-title"
+      title={content.rsvp.title}
+      intro={content.rsvp.intro}
+      aside={
+        content.rsvp.deadline && (
+          <p className="text-base text-ink-soft">
+            {content.rsvp.deadlineLabel}
+            <span className="mt-1 block font-display text-[1.75rem] leading-tight text-ink lg:text-[2rem]">
+              {formatDate(content.rsvp.deadline)}
+            </span>
+          </p>
+        )
+      }
+      className="bg-paper-shade"
+    >
       <div className="lg:max-w-xl">{body}</div>
     </SplitSection>
   );

@@ -35,11 +35,14 @@ export function Couple() {
   return (
     <section aria-labelledby="couple-title" className="py-20 lg:py-32">
       <div className="page">
-        <figure className="max-w-[46rem] lg:ml-[calc(100%/12*5)]">
-          <blockquote className="font-display bodoni-text text-[1.25rem] leading-[1.55] font-normal text-pretty md:text-[1.5rem] lg:text-[1.625rem]">
+        {/* Desktop: the reference is set large in the left column, the verse in the right. */}
+        <figure className="flex max-w-[46rem] flex-col lg:grid lg:max-w-none lg:grid-cols-12 lg:gap-x-10">
+          <blockquote className="font-display bodoni-text text-[1.25rem] leading-[1.55] font-normal text-pretty md:text-[1.5rem] lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:text-[1.625rem]">
             {content.quote.text}
           </blockquote>
-          <figcaption className="mt-5 text-sm text-ink-soft">{content.quote.source}</figcaption>
+          <figcaption className="mt-5 text-sm text-ink-soft lg:col-span-4 lg:row-start-1 lg:mt-0 lg:font-display lg:text-[3.25rem] lg:leading-none lg:text-ink">
+            {content.quote.source}
+          </figcaption>
         </figure>
 
         <div className="mt-20 lg:mt-32">
