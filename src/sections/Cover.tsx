@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { content } from "../content";
 import { formatDate } from "../lib/format";
+import { playCoverReveal, REVEAL_TOTAL } from "../lib/coverReveal";
 
 interface CoverProps {
   guestName: string | null;
@@ -13,16 +14,18 @@ const firstEvent = content.events[0]!;
 
 /**
  * Full-screen cover set like the front of a printed card. Text only, so it paints instantly;
- * opening lifts it away to reveal the hero photo underneath.
+ * opening cuts a print-sized window over the hero photo, then widens it until the paper is gone.
  */
 export function Cover({ guestName, onOpen, onClosed }: CoverProps) {
   const [lifting, setLifting] = useState(false);
+  const coverRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
   const name = guestName ?? content.cover.fallbackGuest;
 
-  // Safety net: transitionend can be skipped (e.g. the tab was backgrounded mid-animation).
+  // Safety net: the animation's promise can stall (e.g. the tab was backgrounded mid-animation).
   useEffect(() => {
     if (!lifting) return;
-    const id = setTimeout(onClosed, 1400);
+    const id = setTimeout(onClosed, REVEAL_TOTAL + 600);
     return () => clearTimeout(id);
   }, [lifting, onClosed]);
 
@@ -30,7 +33,13 @@ export function Cover({ guestName, onOpen, onClosed }: CoverProps) {
     if (lifting) return;
     setLifting(true);
     onOpen();
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) onClosed();
+    const cover = coverRef.current;
+    const text = textRef.current;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !cover || !text || !cover.animate) {
+      onClosed();
+      return;
+    }
+    playCoverReveal(cover, text).then(onClosed, onClosed);
   };
 
   return (
@@ -38,12 +47,13 @@ export function Cover({ guestName, onOpen, onClosed }: CoverProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="cover-names"
-      className={`fixed inset-0 z-50 overflow-hidden bg-paper transition-transform duration-1000 ease-standard motion-reduce:transition-none ${
-        lifting ? "-translate-y-full" : ""
-      }`}
-      onTransitionEnd={(e) => e.target === e.currentTarget && lifting && onClosed()}
+      ref={coverRef}
+      className={`fixed inset-0 z-50 overflow-hidden bg-paper ${lifting ? "pointer-events-none" : ""}`}
     >
-      <div className="mx-auto flex h-full max-w-[560px] flex-col items-center px-8 pt-[max(3.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))] text-center">
+      <div
+        ref={textRef}
+        className="mx-auto flex h-full max-w-[560px] flex-col items-center px-8 pt-[max(3.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))] text-center"
+      >
         <p className="text-sm text-ink-soft">{content.cover.kicker}</p>
 
         <div className="flex flex-1 flex-col items-center justify-center">

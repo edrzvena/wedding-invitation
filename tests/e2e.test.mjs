@@ -51,7 +51,7 @@ const newPage = async () => {
 const open = async (p, query) => {
   await p.goto(`${APP}/${query}`, { waitUntil: "networkidle" });
   await p.getByRole("button", { name: "Buka Undangan" }).click();
-  await p.waitForTimeout(1400);
+  await p.getByRole("dialog").waitFor({ state: "detached" });
   await p.locator("#rsvp").scrollIntoViewIfNeeded();
   await p.waitForTimeout(900);
 };
@@ -65,7 +65,7 @@ t("registered guest: name on cover, RSVP stored in sheet via text/plain POST", a
   await p.goto(`${APP}/?to=budi-santoso`, { waitUntil: "networkidle" });
   assert.equal((await p.locator('[aria-live="polite"]').first().textContent()).trim(), "Budi Santoso");
   await p.getByRole("button", { name: "Buka Undangan" }).click();
-  await p.waitForTimeout(1400);
+  await p.getByRole("dialog").waitFor({ state: "detached" });
   await p.locator("#rsvp").scrollIntoViewIfNeeded();
   await p.waitForTimeout(900);
   await p.getByText("Hadir", { exact: true }).click();
@@ -116,7 +116,7 @@ t("unknown slug: generic greeting, visitor can still RSVP with a typed name", as
   await p.goto(`${APP}/?to=orang-asing`, { waitUntil: "networkidle" });
   assert.equal((await p.locator('[aria-live="polite"]').first().textContent()).trim(), "Bapak/Ibu/Saudara/i");
   await p.getByRole("button", { name: "Buka Undangan" }).click();
-  await p.waitForTimeout(1400);
+  await p.getByRole("dialog").waitFor({ state: "detached" });
   await p.locator("#rsvp").scrollIntoViewIfNeeded();
   await p.waitForTimeout(900);
   const name = p.getByRole("textbox", { name: "Nama" });
@@ -170,7 +170,7 @@ t("gift account: 'Salin nomor' copies the raw number and confirms", async () => 
   await wire(p);
   await p.goto(`${APP}/?to=budi-santoso`, { waitUntil: "networkidle" });
   await p.getByRole("button", { name: "Buka Undangan" }).click();
-  await p.waitForTimeout(1400);
+  await p.getByRole("dialog").waitFor({ state: "detached" });
   const section = p.locator('section[aria-labelledby="gifts-title"]');
   await section.scrollIntoViewIfNeeded();
   await p.waitForTimeout(900);
@@ -188,7 +188,7 @@ for (const [label, width, height] of [["desktop", 1440, 900], ["tablet", 768, 10
     await wire(p);
     await p.goto(`${APP}/?to=budi-santoso`, { waitUntil: "networkidle" });
     await p.getByRole("button", { name: "Buka Undangan" }).click();
-    await p.waitForTimeout(1400);
+    await p.getByRole("dialog").waitFor({ state: "detached" });
     const layout = await p.evaluate(() => {
       const main = document.querySelector("main").getBoundingClientRect();
       const img = document.querySelector('section[aria-label="Pembuka"] img').getBoundingClientRect();

@@ -48,7 +48,7 @@ export default function App() {
       {coverMounted && <Cover guestName={guest?.nama ?? null} onOpen={handleOpen} onClosed={handleCoverClosed} />}
 
       <main ref={mainRef} className="relative overflow-x-clip bg-paper">
-        <Hero />
+        <Hero revealed={opened} />
         <Couple />
         {content.story.enabled && content.story.items.length > 0 && <Story />}
         <Countdown />
