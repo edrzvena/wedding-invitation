@@ -10,15 +10,28 @@ Single-page digital wedding invitation with personal guest links, RSVP, and a wi
 
 ```
 src/
-  content.ts        all invitation copy & event data (edit here)
-  lib/api.ts        fetchGuest, fetchWishes, postRsvp
-  lib/mockApi.ts    in-memory API used when VITE_API_URL is empty
-  lib/useGuest.ts   reads ?to=<slug> and resolves the guest
-  sections/         page sections (phase 2)
-  components/       shared UI (phase 2+)
+  content.ts          all invitation copy & event data (edit here)
+  sections/           Cover, Hero, Couple, Countdown, Event, Rsvp, Wishes, Closing
+  components/         Picture, SectionTitle, Icons
+  lib/api.ts          fetchGuest, fetchWishes, postRsvp
+  lib/mockApi.ts      in-memory API used when VITE_API_URL is empty
+  lib/useGuest.ts     reads ?to=<slug> and resolves the guest
+  generated/          images.json manifest written by `npm run images`
 apps-script/
-  Code.gs           doGet / doPost + sheet setup
+  Code.gs             doGet / doPost + sheet setup
+assets/photos/        original photos (git-ignored)
+scripts/images.mjs    photo → responsive WebP + og.jpg pipeline
+public/fonts/         self-hosted Cormorant Garamond & Instrument Sans (OFL)
 ```
+
+## Editing the invitation
+
+1. **Text & event data:** edit `src/content.ts` (names, parents, dates, venues, quote, copy).
+   Also update the `<title>` and `og:*` tags in `index.html`.
+2. **Photos:** put the originals in `assets/photos/` (see the README there) and run `npm run images`.
+   This writes responsive WebP files to `public/images/`, `public/og.jpg` (WhatsApp preview with the
+   couple's names), and `src/generated/images.json`. Until real photos exist, neutral placeholders are used.
+3. After changing `og.jpg`, bump `?v=` on the `og:image` URL in `index.html` to refresh WhatsApp's cache.
 
 ## Local development
 
@@ -71,3 +84,4 @@ Set the **tampil** cell of an `RSVP` row to `FALSE` to hide that wish. The wishe
 | `npm run build` | Type-check and build to `dist/` |
 | `npm run preview` | Preview the production build |
 | `npm run typecheck` | Type-check only |
+| `npm run images` | Regenerate optimized images and `og.jpg` from `assets/photos/` |
