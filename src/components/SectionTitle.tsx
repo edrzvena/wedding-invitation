@@ -1,3 +1,5 @@
+import { Reveal } from "./Reveal";
+
 interface SectionTitleProps {
   /** Editorial section number, e.g. 1 → "01" */
   index: number;
@@ -10,6 +12,7 @@ interface SectionTitleProps {
 export function SectionTitle({ index, label, title, id, align = "left" }: SectionTitleProps) {
   const centered = align === "center";
   return (
+    <Reveal>
     <header className={centered ? "text-center" : ""}>
       <div className={`flex items-center gap-4 text-ink-muted ${centered ? "justify-center" : ""}`}>
         <span className="font-display text-lg text-accent italic">{String(index).padStart(2, "0")}</span>
@@ -20,5 +23,6 @@ export function SectionTitle({ index, label, title, id, align = "left" }: Sectio
         {title}
       </h2>
     </header>
+    </Reveal>
   );
 }

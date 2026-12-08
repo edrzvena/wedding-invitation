@@ -11,8 +11,8 @@ Single-page digital wedding invitation with personal guest links, RSVP, and a wi
 ```
 src/
   content.ts          all invitation copy & event data (edit here)
-  sections/           Cover, Hero, Couple, Countdown, Event, Rsvp, Wishes, Closing
-  components/         Picture, SectionTitle, Icons
+  sections/           Cover, Hero, Couple, Countdown, Event, Gallery, Rsvp, Wishes, Closing
+  components/         Picture, SectionTitle, Reveal, MusicToggle, Icons
   lib/api.ts          fetchGuest, fetchWishes, postRsvp
   lib/mockApi.ts      in-memory API used when VITE_API_URL is empty
   lib/useGuest.ts     reads ?to=<slug> and resolves the guest
@@ -31,7 +31,9 @@ public/fonts/         self-hosted Cormorant Garamond & Instrument Sans (OFL)
 2. **Photos:** put the originals in `assets/photos/` (see the README there) and run `npm run images`.
    This writes responsive WebP files to `public/images/`, `public/og.jpg` (WhatsApp preview with the
    couple's names), and `src/generated/images.json`. Until real photos exist, neutral placeholders are used.
-3. After changing `og.jpg`, bump `?v=` on the `og:image` URL in `index.html` to refresh WhatsApp's cache.
+3. **Music:** save the song as `public/audio/song.mp3` (≤ 3 MB, e.g. 128 kbps). It starts when the guest
+   presses "Buka Undangan" and the floating button toggles it. If the file is missing, the button stays hidden.
+4. After changing `og.jpg`, bump `?v=` on the `og:image` URL in `index.html` to refresh WhatsApp's cache.
 
 ## Local development
 

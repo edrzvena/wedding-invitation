@@ -1,6 +1,7 @@
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { content } from "../content";
 import { Minus, Plus } from "../components/Icons";
+import { Reveal } from "../components/Reveal";
 import { SectionTitle } from "../components/SectionTitle";
 import { ApiError, MAX_PARTY_SIZE, MAX_WISH_LENGTH, postRsvp } from "../lib/api";
 import type { Attendance, Guest, RsvpStatus } from "../lib/types";
@@ -258,8 +259,10 @@ export function Rsvp({ index, slug, guest, guestLoading, onSubmitted }: RsvpProp
   return (
     <section id="rsvp" aria-labelledby="rsvp-title" className="relative bg-paper px-7 py-24">
       <SectionTitle index={index} id="rsvp-title" label={content.rsvp.label} title={content.rsvp.title} />
-      <p className="mt-6 mb-12 max-w-[34ch] text-[0.9375rem] leading-relaxed text-ink-muted">{content.rsvp.intro}</p>
-      {body}
+      <Reveal>
+        <p className="mt-6 mb-12 max-w-[34ch] text-[0.9375rem] leading-relaxed text-ink-muted">{content.rsvp.intro}</p>
+        {body}
+      </Reveal>
     </section>
   );
 }

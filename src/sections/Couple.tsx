@@ -1,6 +1,7 @@
 import { content, type Person } from "../content";
 import { Instagram } from "../components/Icons";
 import { Picture } from "../components/Picture";
+import { Reveal } from "../components/Reveal";
 import { SectionTitle } from "../components/SectionTitle";
 import { images, type ImageAsset } from "../lib/images";
 
@@ -47,6 +48,7 @@ function Profile({ person, image, align }: { person: Person; image: ImageAsset; 
 export function Couple({ index }: { index: number }) {
   return (
     <section aria-labelledby="couple-title" className="px-7 py-24">
+      <Reveal>
       <figure className="mb-24 text-center">
         <span className="font-display text-5xl leading-none text-accent" aria-hidden>
           “
@@ -56,16 +58,23 @@ export function Couple({ index }: { index: number }) {
         </blockquote>
         <figcaption className="eyebrow mt-6 text-ink-muted">{content.quote.source}</figcaption>
       </figure>
+      </Reveal>
 
       <SectionTitle index={index} id="couple-title" label={content.couple.label} title={content.couple.title} />
-      <p className="mt-6 max-w-[34ch] text-[0.9375rem] leading-relaxed text-ink-muted">{content.couple.intro}</p>
+      <Reveal>
+        <p className="mt-6 max-w-[34ch] text-[0.9375rem] leading-relaxed text-ink-muted">{content.couple.intro}</p>
+      </Reveal>
 
       <div className="mt-14 space-y-6">
-        <Profile person={content.groom} image={images.groom} align="left" />
+        <Reveal>
+          <Profile person={content.groom} image={images.groom} align="left" />
+        </Reveal>
         <p className="py-2 text-center font-display text-7xl leading-none font-light text-accent italic" aria-hidden>
           &amp;
         </p>
-        <Profile person={content.bride} image={images.bride} align="right" />
+        <Reveal>
+          <Profile person={content.bride} image={images.bride} align="right" />
+        </Reveal>
       </div>
     </section>
   );

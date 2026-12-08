@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { content } from "../content";
 import { ArrowLeft, ArrowRight } from "../components/Icons";
+import { Reveal } from "../components/Reveal";
 import { SectionTitle } from "../components/SectionTitle";
 import { ApiError, fetchWishes, WISHES_PAGE_SIZE } from "../lib/api";
 import { formatRelative } from "../lib/format";
@@ -47,6 +48,7 @@ export function Wishes({ index, refreshKey }: WishesProps) {
       <SectionTitle index={index} id="wishes-title" label={content.wishes.label} title={content.wishes.title} />
       {data && data.total > 0 && <p className="mt-4 text-sm text-ink-muted">{data.total} ucapan</p>}
 
+      <Reveal>
       <div ref={listRef} className="mt-10 scroll-mt-8" aria-busy={loading}>
         {error ? (
           <div className="border-l-2 border-danger pl-4" role="alert">
@@ -85,6 +87,7 @@ export function Wishes({ index, refreshKey }: WishesProps) {
           </ul>
         )}
       </div>
+      </Reveal>
 
       {totalPages > 1 && !error && (
         <nav aria-label="Halaman ucapan" className="mt-8 flex items-center justify-between">

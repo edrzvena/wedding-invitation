@@ -107,3 +107,13 @@
     opacity: 1;
   }
 }
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
