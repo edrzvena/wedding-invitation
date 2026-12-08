@@ -9,15 +9,19 @@ export const WISHES_PAGE_SIZE = 10;
 export const MAX_WISH_LENGTH = 300;
 export const MAX_PARTY_SIZE = 5;
 
-export const isMockApi = API_URL === "";
+/**
+ * The mock API is only allowed in development or when explicitly requested (VITE_USE_MOCK=true).
+ * A production build without VITE_API_URL is rejected in vite.config.ts, so RSVPs can never be
+ * silently "saved" into an in-memory mock on the live site.
+ */
+export const isMockApi = API_URL === "" && (import.meta.env.DEV || import.meta.env.VITE_USE_MOCK === "true");
 
-if (isMockApi && import.meta.env.DEV) {
-  console.info("[api] VITE_API_URL is empty, using the in-memory mock API.");
-}
+if (isMockApi) console.info("[api] Using the in-memory mock API (VITE_API_URL is empty).");
 
 export class ApiError extends Error {}
 
 async function request<T>(init: { query?: Record<string, string>; body?: unknown }): Promise<T> {
+  if (!API_URL) throw new ApiError("Layanan belum dikonfigurasi. Hubungi pengundang.");
   const url = new URL(API_URL);
   for (const [key, value] of Object.entries(init.query ?? {})) url.searchParams.set(key, value);
 
@@ -77,13 +81,19 @@ export function getCachedGuest(slug: string): Guest | null {
   return slug ? readCache<Guest>(GUEST_CACHE_PREFIX + slug) : null;
 }
 
-/** Returns null when the slug is empty or not registered (caller falls back to a generic greeting). */
+/**
+ * Returns null when the slug is empty or not registered (caller falls back to a generic greeting).
+ * Throws ApiError on network/server failures so the caller can keep its cache and offer a retry.
+ */
 export async function fetchGuest(slug: string): Promise<Guest | null> {
   if (!slug) return null;
   const result = isMockApi
     ? await mockApi.guest(slug)
     : await request<ApiResult<Guest>>({ query: { action: "guest", slug } });
-  if (!result.ok) return null;
+  if (!result.ok) {
+    if (result.notFound) return null;
+    throw new ApiError(result.error);
+  }
   const { ok: _ok, ...guest } = result;
   writeCache(GUEST_CACHE_PREFIX + slug, guest);
   return guest;

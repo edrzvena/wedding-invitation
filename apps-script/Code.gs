@@ -7,6 +7,7 @@
  *
  * Routes (Apps Script has no paths, so routing uses the `action` parameter):
  *   GET  ?action=guest&slug=budi-santoso → { ok, nama, sesi, rsvp: { hadir, jumlah } | null }
+ *                                          or { ok: false, notFound: true } for unknown slugs
  *   GET  ?action=wishes&page=1           → { ok, items: [{ nama, ucapan, waktu }], total }
  *   POST text/plain JSON { action: "rsvp", slug, nama, hadir, jumlah, ucapan, website }
  *                                        → { ok: true } | { ok: false, error }
@@ -78,10 +79,10 @@ function doPost(e) {
 
 function getGuest_(rawSlug) {
   var slug = normalizeSlug_(rawSlug);
-  if (!slug) return { ok: false, error: 'Slug kosong' };
+  if (!slug) return { ok: false, notFound: true, error: 'Slug kosong' };
 
   var guest = findGuest_(slug);
-  if (!guest) return { ok: false, error: 'Tamu tidak ditemukan' };
+  if (!guest) return { ok: false, notFound: true, error: 'Tamu tidak ditemukan' };
 
   return { ok: true, nama: guest.nama, sesi: guest.sesi, rsvp: findLatestRsvp_(slug) };
 }
@@ -152,10 +153,10 @@ function submitRsvp_(body) {
     sheet.appendRow([
       new Date(),
       guest ? slug : '',
-      escapeFormula_(nama),
+      asText_(nama),
       hadir,
       jumlah,
-      escapeFormula_(ucapan),
+      ucapan ? asText_(ucapan) : '',
       true,
     ]);
     SpreadsheetApp.flush();
@@ -176,9 +177,11 @@ function findGuest_(slug) {
   var rows = readRows_(SHEET_GUESTS);
   for (var i = 0; i < rows.length; i++) {
     if (normalizeSlug_(rows[i].slug) === slug) {
+      var nama = String(rows[i].nama || '').trim();
+      if (!nama) return null; // a slug without a name is treated as unregistered
       var sesi = String(rows[i].sesi || '').trim().toLowerCase();
       return {
-        nama: String(rows[i].nama).trim(),
+        nama: nama,
         sesi: SESSIONS.indexOf(sesi) >= 0 ? sesi : 'keduanya',
       };
     }
@@ -253,9 +256,13 @@ function clean_(value, maxLength) {
     .slice(0, maxLength);
 }
 
-/** Prevents spreadsheet formula injection from user-submitted text. */
-function escapeFormula_(value) {
-  return /^[=+\-@\t\r]/.test(value) ? "'" + value : value;
+/**
+ * Stores user text verbatim. The leading apostrophe (Sheets' "quote prefix") forces a plain-text
+ * cell, which blocks formula injection ("=HYPERLINK(...)") and stops Sheets from turning text like
+ * "1/2" or "2024" into dates or numbers. getValues() returns the text without the apostrophe.
+ */
+function asText_(value) {
+  return "'" + value;
 }
 
 function isTruthy_(value) {

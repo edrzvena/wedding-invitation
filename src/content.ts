@@ -28,7 +28,9 @@ export interface EventInfo {
 
 export const content = {
   meta: {
-    title: "The Wedding of Raka & Nadia", // PLACEHOLDER (also update index.html)
+    title: "The Wedding of Raka & Nadia", // PLACEHOLDER
+    /** Used for the page description and the WhatsApp preview (the date is prepended automatically). */
+    description: "Dengan penuh syukur, kami mengundang Anda untuk hadir di hari bahagia kami.",
     timeZone: "Asia/Jakarta",
     timezoneLabel: "WIB",
   },
