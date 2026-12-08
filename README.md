@@ -12,7 +12,7 @@ Single-page digital wedding invitation with personal guest links, RSVP, and a wi
 src/
   content.ts          all invitation copy & event data (edit here)
   sections/           Cover, Hero, Couple, Story, Countdown, Event, Gallery, Rsvp, Wishes, Gifts, Closing
-  components/         Picture, SectionTitle, Reveal, MusicToggle, Icons
+  components/         Picture, SectionTitle, SplitSection, MusicToggle, Icons
   lib/api.ts          fetchGuest, fetchWishes, postRsvp
   lib/mockApi.ts      in-memory API used when VITE_API_URL is empty
   lib/useGuest.ts     reads ?to=<slug> and resolves the guest
@@ -21,8 +21,21 @@ apps-script/
   Code.gs             doGet / doPost + sheet setup
 assets/photos/        original photos (git-ignored)
 scripts/images.mjs    photo → responsive WebP + og.jpg pipeline
-public/fonts/         self-hosted Cormorant Garamond & Instrument Sans (OFL)
+public/fonts/         self-hosted Bodoni Moda & Instrument Sans (OFL)
 ```
+
+## Design direction
+
+**A printed invitation**, not a landing page. Keep new work inside these rules so it does not drift
+into generic AI-looking design.
+
+| | Decision |
+| --- | --- |
+| Colour | `paper #FAF9F6`, `paper-shade #F0EEE8` (alternate sections), `ink #1B2333` (text and the one primary button style), `ink-soft #4F5668`, `night #141A26` (dark bands). One ink, no accent colour. |
+| Type | Bodoni Moda (upright, optical size pinned) for names and headings; Instrument Sans for everything else. Sentence case everywhere. |
+| Shape | Photos are square-cornered like prints; fields 8px; cards 12px; buttons are pills. |
+| Motion | Only two: the cover lifting away, and a light parallax on the hero photo. No scroll-triggered fades. |
+| Avoid | Section numbers (01, 02…), tracked all-caps eyebrows above headings, coloured or italic accent words, decorative hairlines and ornaments, "A · B · C" meta strings, arrows on every button, vague tagline headings. |
 
 ## Editing the invitation
 

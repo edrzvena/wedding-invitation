@@ -11,7 +11,7 @@ export function MusicToggle({ playing, onToggle }: MusicToggleProps) {
       onClick={onToggle}
       aria-pressed={playing}
       aria-label={playing ? "Jeda musik" : "Putar musik"}
-      className="fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 lg:right-8 lg:bottom-8 flex size-12 items-center justify-center rounded-full border border-ink/10 bg-ivory/90 text-ink shadow-[0_6px_24px_rgba(43,43,43,0.12)] backdrop-blur transition-colors hover:text-accent"
+      className="fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 lg:right-8 lg:bottom-8 flex size-12 items-center justify-center rounded-full bg-ink text-paper shadow-[0_1px_3px_rgba(0,0,0,0.2)] transition-colors duration-150 hover:bg-ink-hover"
     >
       <span className="flex h-4 items-end gap-[3px]" aria-hidden>
         {[0.9, 0.5, 1, 0.65].map((h, i) => (

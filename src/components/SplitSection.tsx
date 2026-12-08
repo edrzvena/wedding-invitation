@@ -4,8 +4,6 @@ import { SectionTitle } from "./SectionTitle";
 interface SplitSectionProps {
   /** id of the h2, also used for aria-labelledby */
   id: string;
-  index: number;
-  label: string;
   title: string;
   intro?: ReactNode;
   className?: string;
@@ -14,19 +12,19 @@ interface SplitSectionProps {
 }
 
 /**
- * Editorial spread: on phones the title sits above the content; on desktop it moves into a
- * sticky left column (like a magazine running head) and the content fills the right.
+ * Phones: title above the content. Desktop: an asymmetric 4/7 split with the title held in a
+ * sticky left column while the content scrolls on the right.
  */
-export function SplitSection({ id, index, label, title, intro, className = "", sectionId, children }: SplitSectionProps) {
+export function SplitSection({ id, title, intro, className = "", sectionId, children }: SplitSectionProps) {
   return (
-    <section id={sectionId} aria-labelledby={id} className={`relative py-24 lg:py-36 ${className}`}>
+    <section id={sectionId} aria-labelledby={id} className={`py-20 lg:py-32 ${className}`}>
       <div className="page lg:grid lg:grid-cols-12 lg:gap-x-10">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-24">
-            <SectionTitle index={index} id={id} label={label} title={title} intro={intro} />
+            <SectionTitle id={id} title={title} intro={intro} />
           </div>
         </div>
-        <div className="mt-12 lg:col-span-7 lg:col-start-6 lg:mt-2">{children}</div>
+        <div className="mt-10 lg:col-span-7 lg:col-start-6 lg:mt-3">{children}</div>
       </div>
     </section>
   );

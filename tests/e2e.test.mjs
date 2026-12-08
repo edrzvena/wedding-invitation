@@ -71,10 +71,10 @@ t("registered guest: name on cover, RSVP stored in sheet via text/plain POST", a
   await p.getByText("Hadir", { exact: true }).click();
   await p.getByRole("button", { name: "Tambah" }).click();
   await p.getByRole("button", { name: "Tambah" }).click();
-  await p.getByLabel(/Ucapan/).fill("1/2 doa terbaik untuk kalian");
+  await p.getByRole("textbox", { name: /Ucapan/ }).fill("1/2 doa terbaik untuk kalian");
   await p.getByRole("button", { name: "Kirim konfirmasi" }).click();
   await p.locator("#rsvp [role=status]").waitFor();
-  assert.match(await p.locator("#rsvp [role=status]").textContent(), /Insya Allah hadir3 orang/);
+  assert.match(await p.locator("#rsvp [role=status]").textContent(), /Hadir, 3 orang/);
 
   const row = gas.sheets.get("RSVP").data.at(-1);
   assert.deepEqual([row[1], row[2], row[3], row[4], row[5]], ["budi-santoso", "Budi Santoso", "ya", 3, "1/2 doa terbaik untuk kalian"]);
