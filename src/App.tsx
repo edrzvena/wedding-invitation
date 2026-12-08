@@ -3,6 +3,7 @@ import { content } from "./content";
 import { MusicToggle } from "./components/MusicToggle";
 import { Closing } from "./sections/Closing";
 import { Couple } from "./sections/Couple";
+import { DressCode } from "./sections/DressCode";
 import { Countdown } from "./sections/Countdown";
 import { Cover } from "./sections/Cover";
 import { Event } from "./sections/Event";
@@ -11,6 +12,7 @@ import { Gifts } from "./sections/Gifts";
 import { Hero } from "./sections/Hero";
 import { Interlude } from "./sections/Interlude";
 import { Rsvp } from "./sections/Rsvp";
+import { Rundown } from "./sections/Rundown";
 import { Story } from "./sections/Story";
 import { Wishes } from "./sections/Wishes";
 import { useGuest } from "./lib/useGuest";
@@ -49,11 +51,13 @@ export default function App() {
       {coverMounted && <Cover guestName={guest?.nama ?? null} onOpen={handleOpen} onClosed={handleCoverClosed} />}
 
       <main ref={mainRef} className="relative overflow-x-clip bg-paper">
-        <Hero revealed={opened} />
+        <Hero revealed={opened} guestName={guest?.nama ?? null} />
         <Couple />
         {content.story.enabled && content.story.items.length > 0 && <Story />}
         <Countdown />
         <Event guestName={guest?.nama ?? null} />
+        {content.rundown.enabled && content.rundown.items.length > 0 && <Rundown />}
+        {content.dressCode.enabled && content.dressCode.swatches.length > 0 && <DressCode guestName={guest?.nama ?? null} />}
         <Gallery />
         <Rsvp
           slug={slug}

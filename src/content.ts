@@ -25,6 +25,20 @@ export interface EventInfo {
   venue: string;
   address: string;
   mapsUrl: string;
+  /** Optional live stream (e.g. the parish YouTube channel) for guests who cannot attend. */
+  livestreamUrl?: string;
+}
+
+export interface RundownItem {
+  /** "11.30" */
+  time: string;
+  title: string;
+}
+
+export interface Swatch {
+  name: string;
+  /** CSS colour of the swatch. */
+  color: string;
 }
 
 export interface StoryMoment {
@@ -69,6 +83,12 @@ export const content = {
     mother: "Ibu Elisabeth Wulandari",
     instagram: "clarahartono",
   } satisfies Person as Person,
+
+  hero: {
+    /** Desktop front page: short schedule and one button down to the RSVP form. */
+    cta: "Konfirmasi kehadiran",
+    guestPrefix: "Untuk",
+  },
 
   cover: {
     kicker: "Undangan pernikahan",
@@ -144,6 +164,7 @@ export const content = {
       venue: "Gereja Santo Matius Penginjil",
       address: "Bintaro Jaya, Tangerang Selatan",
       mapsUrl: "https://maps.google.com/?q=Gereja+Santo+Matius+Penginjil+Bintaro",
+      livestreamUrl: "https://www.youtube.com/", // PLACEHOLDER: parish channel or live link; remove if none
     },
     {
       id: "resepsi",
@@ -155,6 +176,36 @@ export const content = {
       mapsUrl: "https://maps.google.com/?q=Bintaro+Jaya",
     },
   ] satisfies EventInfo[] as EventInfo[],
+
+  // PLACEHOLDER: the reception programme. Set enabled: false to hide the section.
+  rundown: {
+    enabled: true,
+    title: "Susunan acara",
+    /** Which event the programme belongs to (its date and venue are shown with it). */
+    event: "resepsi" as EventInfo["id"],
+    items: [
+      { time: "11.00", title: "Penerimaan tamu" },
+      { time: "11.30", title: "Prosesi masuk kedua mempelai" },
+      { time: "11.45", title: "Sambutan keluarga" },
+      { time: "12.00", title: "Doa makan dan ramah tamah" },
+      { time: "13.00", title: "Foto bersama keluarga dan tamu" },
+      { time: "14.00", title: "Penutup" },
+    ] satisfies RundownItem[] as RundownItem[],
+  },
+
+  // PLACEHOLDER: colours and note. Set enabled: false if there is no dress code.
+  dressCode: {
+    enabled: true,
+    title: "Dress code",
+    intro: "Kami mengundang Bapak/Ibu/Saudara/i mengenakan busana formal dalam nuansa warna berikut.",
+    swatches: [
+      { name: "Sage", color: "#9caf88" },
+      { name: "Krem", color: "#e6dcc8" },
+      { name: "Abu muda", color: "#c8ccd2" },
+      { name: "Biru dongker", color: "#26324a" },
+    ] satisfies Swatch[] as Swatch[],
+    note: "Mohon tidak mengenakan busana berwarna putih.",
+  },
 
   gallery: {
     title: "Galeri",
@@ -169,6 +220,9 @@ export const content = {
      * false = only guests opening their personal link can RSVP (shows unregisteredNotice instead).
      */
     allowUnregistered: true,
+    /** PLACEHOLDER: shown beside the form. Remove (set to "") to hide. */
+    deadline: "2027-05-01T23:59:00+07:00",
+    deadlineLabel: "Mohon konfirmasi sebelum",
     unregisteredNotice:
       "Konfirmasi kehadiran hanya dapat diisi melalui link undangan personal yang kami kirimkan.",
   },
@@ -189,6 +243,14 @@ export const content = {
       { provider: "Mandiri", number: "1370012345678", holder: "Clara Hartono" },
       { provider: "GoPay", number: "081234567890", holder: "Clara Hartono" },
     ] satisfies GiftAccount[] as GiftAccount[],
+    // PLACEHOLDER: where to send a physical gift. Set enabled: false to hide.
+    shipping: {
+      enabled: true,
+      title: "Kirim kado",
+      recipient: "Clara Hartono",
+      phone: "0812 3456 7890",
+      address: "Jl. Kenari Raya No. 12, Bintaro Jaya Sektor 9, Tangerang Selatan 15229",
+    },
   },
 
   // "Bapak/Ibu/Saudara/i" in these texts is replaced by the guest's name on personal links.
@@ -197,6 +259,17 @@ export const content = {
     signoff: "Kami yang berbahagia,",
     /** Shown under the couple's names; built from the parents in groom/bride. */
     familyPrefix: "Keluarga",
+    // PLACEHOLDER: extended family. Set enabled: false to hide.
+    alsoInviting: {
+      enabled: true,
+      title: "Turut mengundang",
+      names: [
+        "Keluarga besar Wijaya",
+        "Keluarga besar Hartono",
+        "Keluarga besar Bapak Antonius Gunawan",
+        "Keluarga besar Ibu Veronika Sutanto",
+      ],
+    },
   },
 
   music: {

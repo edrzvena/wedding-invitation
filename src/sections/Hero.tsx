@@ -1,7 +1,7 @@
 import { content } from "../content";
 import { Picture } from "../components/Picture";
 import { images } from "../lib/images";
-import { formatDate } from "../lib/format";
+import { formatDate, formatTime } from "../lib/format";
 import { useParallax } from "../lib/useParallax";
 
 const firstEvent = content.events[0]!;
@@ -11,7 +11,7 @@ const firstEvent = content.events[0]!;
  * Desktop: a two-page spread, names on the left page and the portrait photo on the right,
  * so prewedding photos are not cropped into a landscape strip.
  */
-export function Hero({ revealed }: { revealed: boolean }) {
+export function Hero({ revealed, guestName }: { revealed: boolean; guestName: string | null }) {
   const photoRef = useParallax<HTMLDivElement>(0.15);
 
   return (
@@ -43,6 +43,30 @@ export function Hero({ revealed }: { revealed: boolean }) {
         </p>
         <p className="mt-5 text-base text-paper/85 lg:mt-10 lg:text-lg lg:text-ink">{formatDate(firstEvent.start)}</p>
         <p className="mt-3 hidden max-w-[36ch] text-base leading-relaxed text-ink-soft lg:block">{content.meta.description}</p>
+
+        {/* Desktop only: the front of the card also carries the guest's name, the day's schedule
+            and the one action that matters. Phones get the same information further down. */}
+        <div className="mt-10 hidden max-w-md lg:block xl:mt-14">
+          {guestName && (
+            <p className="text-base text-ink-soft">
+              {content.hero.guestPrefix} <span className="font-display text-[1.375rem] text-ink">{guestName}</span>
+            </p>
+          )}
+          <dl className="mt-6 space-y-4">
+            {content.events.map((event) => (
+              <div key={event.id} className="grid grid-cols-[4.5rem_1fr] items-baseline gap-4">
+                <dt className="font-display text-[1.75rem] leading-none">{formatTime(event.start)}</dt>
+                <dd className="text-base leading-snug">
+                  {event.title}
+                  <span className="block text-ink-soft">{event.venue}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <a href="#rsvp" className="btn-primary mt-8">
+            {content.hero.cta}
+          </a>
+        </div>
       </div>
     </section>
   );

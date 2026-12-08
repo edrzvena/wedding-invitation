@@ -48,7 +48,14 @@ export function Wishes({ refreshKey }: WishesProps) {
     <SplitSection
       id="wishes-title"
       title={content.wishes.title}
-      intro={data && data.total > 0 ? `${data.total} ucapan` : undefined}
+      aside={
+        data && data.total > 0 ? (
+          <p className="flex items-baseline gap-3">
+            <span className="font-display text-[3.5rem] leading-none tabular-nums lg:text-[6rem]">{data.total}</span>
+            <span className="text-base text-ink-soft">ucapan</span>
+          </p>
+        ) : undefined
+      }
     >
       <div ref={listRef} className="scroll-mt-8 lg:scroll-mt-24" aria-busy={loading}>
         {error ? (
