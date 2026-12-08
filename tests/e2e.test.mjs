@@ -180,3 +180,24 @@ t("gift account: 'Salin nomor' copies the raw number and confirms", async () => 
   await section.getByRole("button", { name: "Tersalin" }).waitFor();
   assert.equal(await p.evaluate(() => navigator.clipboard.readText()), "1234567890");
 });
+
+for (const [label, width, height] of [["desktop", 1440, 900], ["tablet", 768, 1024], ["phone", 360, 740]]) {
+  t(`${label} (${width}px): full-width layout without horizontal scrolling`, async () => {
+    const ctx = await browser.newContext({ viewport: { width, height } });
+    const p = await ctx.newPage();
+    await wire(p);
+    await p.goto(`${APP}/?to=budi-santoso`, { waitUntil: "networkidle" });
+    await p.getByRole("button", { name: "Buka Undangan" }).click();
+    await p.waitForTimeout(1400);
+    const layout = await p.evaluate(() => {
+      const main = document.querySelector("main").getBoundingClientRect();
+      const img = document.querySelector('section[aria-label="Pembuka"] img').getBoundingClientRect();
+      return { overflow: document.documentElement.scrollWidth - innerWidth, mainWidth: main.width, photoLeft: img.left };
+    });
+    assert.equal(layout.overflow, 0, "no horizontal scroll");
+    assert.equal(layout.mainWidth, width, "main spans the viewport");
+    if (width >= 1024) assert.ok(layout.photoLeft >= width / 2 - 40, "hero photo sits on the right page");
+    else assert.ok(layout.photoLeft <= 0, "hero photo is full-bleed");
+    await ctx.close();
+  });
+}
