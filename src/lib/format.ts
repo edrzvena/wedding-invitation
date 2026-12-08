@@ -3,11 +3,10 @@ import { content } from "../content";
 const timeZone = content.meta.timeZone;
 
 const dateFormat = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone });
-const dayFormat = new Intl.DateTimeFormat("id-ID", { day: "2-digit", timeZone });
+const dayFormat = new Intl.DateTimeFormat("id-ID", { day: "numeric", timeZone });
 const weekdayFormat = new Intl.DateTimeFormat("id-ID", { weekday: "long", timeZone });
 const monthYearFormat = new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric", timeZone });
 const timeFormat = new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone });
-const numericFormat = new Intl.DateTimeFormat("id-ID", { day: "2-digit", month: "2-digit", year: "numeric", timeZone });
 const relativeFormat = new Intl.RelativeTimeFormat("id-ID", { numeric: "auto" });
 
 /** "Sabtu, 15 Mei 2027" */
@@ -18,11 +17,8 @@ export const formatDay = (iso: string) => dayFormat.format(new Date(iso));
 export const formatWeekday = (iso: string) => weekdayFormat.format(new Date(iso));
 /** "Mei 2027" */
 export const formatMonthYear = (iso: string) => monthYearFormat.format(new Date(iso));
-/** "15 · 05 · 2027" */
-export const formatNumericDate = (iso: string) => numericFormat.format(new Date(iso)).replaceAll("/", " · ");
-/** "08.00 – 10.00 WIB" */
-export const formatTimeRange = (start: string, end: string) =>
-  `${timeFormat.format(new Date(start))} – ${timeFormat.format(new Date(end))} ${content.meta.timezoneLabel}`;
+/** "08.00" */
+export const formatTime = (iso: string) => timeFormat.format(new Date(iso));
 
 const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
   ["year", 365 * 24 * 3600],

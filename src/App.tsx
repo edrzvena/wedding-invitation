@@ -9,6 +9,7 @@ import { Event } from "./sections/Event";
 import { Gallery } from "./sections/Gallery";
 import { Gifts } from "./sections/Gifts";
 import { Hero } from "./sections/Hero";
+import { Interlude } from "./sections/Interlude";
 import { Rsvp } from "./sections/Rsvp";
 import { Story } from "./sections/Story";
 import { Wishes } from "./sections/Wishes";
@@ -64,6 +65,7 @@ export default function App() {
         />
         <Wishes refreshKey={wishesKey} />
         {content.gifts.enabled && content.gifts.accounts.length > 0 && <Gifts />}
+        <Interlude />
         <Closing />
       </main>
 

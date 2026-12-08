@@ -112,6 +112,12 @@ export const content = {
     ] satisfies StoryMoment[] as StoryMoment[],
   },
 
+  /** Full-bleed photo before the closing (assets/photos/interlude.jpg). On phones it is cropped to a
+   *  tall frame: move `focus` (CSS object-position) towards the couple, e.g. "70% 50%". */
+  interlude: {
+    focus: "72% 50%", // PLACEHOLDER: tuned for the stand-in photo
+  },
+
   countdown: {
     title: "Menuju hari pernikahan",
     ongoing: "Acara sedang berlangsung",

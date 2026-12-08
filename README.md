@@ -11,7 +11,7 @@ Single-page digital wedding invitation with personal guest links, RSVP, and a wi
 ```
 src/
   content.ts          all invitation copy & event data (edit here)
-  sections/           Cover, Hero, Couple, Story, Countdown, Event, Gallery, Rsvp, Wishes, Gifts, Closing
+  sections/           Cover, Hero, Couple, Story, Countdown, Event, Gallery, Rsvp, Wishes, Gifts, Interlude, Closing
   components/         Picture, SectionTitle, SplitSection, MusicToggle, Icons
   lib/api.ts          fetchGuest, fetchWishes, postRsvp
   lib/mockApi.ts      in-memory API used when VITE_API_URL is empty
@@ -35,6 +35,7 @@ into generic AI-looking design.
 | Type | Bodoni Moda (upright, optical size pinned) for names and headings; Instrument Sans for everything else. Sentence case everywhere. |
 | Shape | Photos are square-cornered like prints; fields 8px; cards 12px; buttons are pills. |
 | Motion | Only two: the opening (a print-sized window cut in the cover paper over the hero photo, which then widens to full screen while the photo settles; `src/lib/coverReveal.ts`), and a light parallax on the hero photo. No scroll-triggered fades, no envelopes. |
+| Numbers | Real figures are the display moments: the wedding date set huge on the night band, event times as the largest thing on each card, the year beside each love-story moment. Never decorative numbering. |
 | Avoid | Section numbers (01, 02…), tracked all-caps eyebrows above headings, coloured or italic accent words, decorative hairlines and ornaments, "A · B · C" meta strings, arrows on every button, vague tagline headings. |
 
 ## Editing the invitation

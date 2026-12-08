@@ -17,4 +17,6 @@ export const images = manifest as {
   bride: ImageAsset;
   gallery: ImageAsset[];
   story: ImageAsset[];
+  /** Optional full-bleed photo before the closing. */
+  interlude?: ImageAsset;
 };

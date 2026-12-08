@@ -12,7 +12,7 @@ required), used until the couple's own photos are ready. Replace the files in th
 | `gallery/01.jpg` | Ben Atkins | https://unsplash.com/photos/bride-and-groom-sharing-a-kiss-outside-a-grand-estate-B4qVLPOvZzc |
 | `gallery/02.jpg` | Jose Nicdao | https://unsplash.com/photos/newlyweds-stroll-through-a-sunny-vineyard-with-white-flowers-I56x7QeaZs8 |
 | `gallery/03.jpg` | Karsten Winegeart | https://unsplash.com/photos/couple-walks-down-a-grand-arched-hallway-L29XFVmRAKc |
-| `gallery/04.jpg` | Anna Vi | https://unsplash.com/photos/bride-and-groom-on-green-grass-field-QUi84upBhoc |
+| `interlude.jpg` | Anna Vi | https://unsplash.com/photos/bride-and-groom-on-green-grass-field-QUi84upBhoc |
 | `gallery/05.jpg` | Ben Atkins | https://unsplash.com/photos/a-bride-and-groom-walk-hand-in-hand-outdoors-D36BWP11w0Y |
 | `gallery/06.jpg` | Hisu lee | https://unsplash.com/photos/grayscale-shot-of-bride-and-groom-FTW8ADj5igs |
 | `gallery/07.jpg` | Jonathan Borba | https://unsplash.com/photos/couple-standing-on-dock-mvasDnG41is |

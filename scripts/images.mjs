@@ -6,6 +6,7 @@
  *   assets/photos/hero.(jpg|jpeg|png|webp|heic)    hero photo (portrait works best)
  *   assets/photos/groom.*  assets/photos/bride.*  profile photos
  *   assets/photos/og.*                             optional WhatsApp preview image (else cropped from hero)
+ *   assets/photos/interlude.*                      optional full-bleed landscape photo near the end (skipped if missing)
  *   assets/photos/gallery/*                        up to 12 gallery photos, sorted by file name
  *   assets/photos/story/1.*, 2.*, …                one photo per love-story moment in content.ts (optional)
  *
@@ -34,6 +35,7 @@ const SINGLES = {
 };
 const GALLERY_WIDTHS = [480, 960, 1440];
 const STORY_WIDTHS = [480, 960];
+const INTERLUDE_WIDTHS = [720, 1440, 2400];
 const GALLERY_PLACEHOLDERS = [
   [1200, 1600], [1200, 1200], [1200, 1500], [1600, 1200], [1200, 1600], [1200, 1200],
 ];
@@ -158,6 +160,14 @@ async function main() {
     if (name === "hero") heroBuffer = buffer;
     console.log(`${source ? "✓" : "○ placeholder"}  ${name}`);
   }
+
+  // Optional: no placeholder, the section is simply left out without a photo.
+  const interludeSource = findSource(SRC_DIR, "interlude");
+  if (interludeSource) {
+    const { buffer: _buffer, ...entry } = await processImage("interlude", interludeSource, INTERLUDE_WIDTHS, null);
+    manifest.interlude = entry;
+  }
+  console.log(`${interludeSource ? "✓" : "–  none"}  interlude`);
 
   const galleryDir = path.join(SRC_DIR, "gallery");
   const gallerySources = existsSync(galleryDir)
