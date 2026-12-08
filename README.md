@@ -27,13 +27,13 @@ public/fonts/         self-hosted Cormorant Garamond & Instrument Sans (OFL)
 ## Editing the invitation
 
 1. **Text & event data:** edit `src/content.ts` (names, parents, dates, venues, quote, copy).
-   Also update the `<title>` and `og:*` tags in `index.html`.
+   The page title and WhatsApp preview tags in `index.html` are filled from it automatically.
 2. **Photos:** put the originals in `assets/photos/` (see the README there) and run `npm run images`.
    This writes responsive WebP files to `public/images/`, `public/og.jpg` (WhatsApp preview with the
    couple's names), and `src/generated/images.json`. Until real photos exist, neutral placeholders are used.
 3. **Music:** save the song as `public/audio/song.mp3` (≤ 3 MB, e.g. 128 kbps). It starts when the guest
    presses "Buka Undangan" and the floating button toggles it. If the file is missing, the button stays hidden.
-4. After changing `og.jpg`, bump `?v=` on the `og:image` URL in `index.html` to refresh WhatsApp's cache.
+4. The `og:image` URL carries a content hash (`?v=…`), so a new `og.jpg` automatically busts WhatsApp's cache.
 
 ## Local development
 
@@ -76,7 +76,23 @@ Set the **tampil** cell of an `RSVP` row to `FALSE` to hide that wish. The wishe
 
 - Honeypot field (`website`), 300-character wish limit, 30-second duplicate guard per slug, `LockService` on writes.
 - `CONFIG.ALLOW_UNREGISTERED_RSVP` (default `false`) controls whether visitors without a valid personal link may RSVP.
-- User text starting with `= + - @` is escaped to prevent spreadsheet formula injection.
+- User text is stored as plain-text cells, which blocks formula injection and stops Sheets from
+  turning wishes like `1/2` into dates.
+
+## Environment variables
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `VITE_API_URL` | for builds | Apps Script `/exec` URL. `npm run build` **fails** without it, so a live site can never store RSVPs in the mock. |
+| `VITE_SITE_URL` | recommended | Public URL (e.g. `https://raka-nadia.com`) for the absolute `og:image`. On Vercel it falls back to the production domain. |
+| `VITE_USE_MOCK` | no | `true` builds against the mock API, for local previews only. |
+
+## Testing
+
+```bash
+npm test            # Code.gs unit tests (in-memory fakes of the Apps Script services)
+npm run test:e2e    # browser tests: real frontend ↔ real Code.gs, uses your installed Google Chrome
+```
 
 ## Scripts
 
@@ -86,4 +102,6 @@ Set the **tampil** cell of an `RSVP` row to `FALSE` to hide that wish. The wishe
 | `npm run build` | Type-check and build to `dist/` |
 | `npm run preview` | Preview the production build |
 | `npm run typecheck` | Type-check only |
+| `npm test` | Run Code.gs unit tests |
+| `npm run test:e2e` | Run end-to-end browser tests |
 | `npm run images` | Regenerate optimized images and `og.jpg` from `assets/photos/` |
