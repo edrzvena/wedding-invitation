@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { content } from "../content";
 import { ArrowRight } from "../components/Icons";
 import { formatNumericDate } from "../lib/format";
@@ -19,6 +19,13 @@ const firstEvent = content.events[0]!;
 export function Cover({ guestName, onOpen, onClosed }: CoverProps) {
   const [lifting, setLifting] = useState(false);
   const name = guestName ?? content.cover.fallbackGuest;
+
+  // Safety net: transitionend can be skipped (e.g. the tab was backgrounded mid-animation).
+  useEffect(() => {
+    if (!lifting) return;
+    const id = setTimeout(onClosed, 1600);
+    return () => clearTimeout(id);
+  }, [lifting, onClosed]);
 
   const open = () => {
     if (lifting) return;
