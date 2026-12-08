@@ -28,7 +28,7 @@ const MAX_GALLERY = 12;
 const QUALITY = 76;
 
 const SINGLES = {
-  hero: { widths: [480, 960, 1440, 1920], placeholder: [1200, 1600], label: "Foto Hero" },
+  hero: { widths: [480, 720, 960, 1440, 1920], placeholder: [1200, 1600], label: "Foto Hero" },
   groom: { widths: [400, 800], placeholder: [960, 1200], label: "Foto Mempelai Pria" },
   bride: { widths: [400, 800], placeholder: [960, 1200], label: "Foto Mempelai Wanita" },
 };
@@ -105,7 +105,11 @@ async function processImage(name, source, widths, fallback) {
 
 const escapeXml = (s) => s.replace(/[<>&"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-/** 1200×630 WhatsApp preview: og.* as-is if provided, otherwise the hero photo with the couple's names. */
+/**
+ * 1200×630 WhatsApp preview: og.* as-is if provided. Otherwise a two-page spread like the desktop
+ * hero: names on paper on the left, the hero photo (uncropped portrait) on the right. Avoids
+ * automatic landscape crops that can cut the couple out of a portrait photo.
+ */
 async function writeOgImage(heroBuffer) {
   const ogSource = findSource(SRC_DIR, "og");
   if (ogSource) {
@@ -113,33 +117,28 @@ async function writeOgImage(heroBuffer) {
     return;
   }
 
-  const names = `${content.groom.nickname} &amp; ${content.bride.nickname}`;
+  const W = 1200, H = 630, PHOTO_W = 480;
   const date = new Intl.DateTimeFormat("id-ID", {
     weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: content.meta.timeZone,
   }).format(new Date(content.events[0].start));
 
-  const overlay = Buffer.from(`
-    <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-      <defs>
-        <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#1c1a17" stop-opacity="0.78"/>
-          <stop offset="0.65" stop-color="#1c1a17" stop-opacity="0.25"/>
-          <stop offset="1" stop-color="#1c1a17" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <rect width="1200" height="630" fill="url(#shade)"/>
-      <g fill="#f7f3ec" font-family="Georgia, serif">
-        <text x="80" y="230" font-size="24" letter-spacing="8" fill-opacity="0.8">THE WEDDING OF</text>
-        <text x="74" y="350" font-size="104" font-style="italic">${names.replace("&amp;", "<tspan fill='#e2a58c'>&amp;</tspan>")}</text>
-        <rect x="80" y="400" width="72" height="1.5" fill-opacity="0.6"/>
-        <text x="80" y="456" font-size="28" fill-opacity="0.9">${escapeXml(date)}</text>
+  // Rendered by librsvg with system fonts; Bodoni 72 ships with macOS (Georgia as fallback).
+  const panel = Buffer.from(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="${W - PHOTO_W}" height="${H}">
+      <rect width="100%" height="100%" fill="#FAF9F6"/>
+      <g fill="#1B2333" font-family="'Bodoni 72', Didot, Georgia, serif">
+        <text x="72" y="250" font-size="92">${escapeXml(content.groom.nickname)}</text>
+        <text x="76" y="318" font-size="44" fill="#4F5668">&amp;</text>
+        <text x="72" y="410" font-size="92">${escapeXml(content.bride.nickname)}</text>
       </g>
+      <text x="74" y="478" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#4F5668">${escapeXml(date)}</text>
     </svg>`);
 
-  await sharp(heroBuffer)
-    .resize(1200, 630, { fit: "cover", position: sharp.strategy.attention })
-    .composite([{ input: overlay }])
-    .jpeg({ quality: 82, mozjpeg: true })
+  const photo = await sharp(heroBuffer).resize(PHOTO_W, H, { fit: "cover", position: "centre" }).toBuffer();
+
+  await sharp({ create: { width: W, height: H, channels: 3, background: "#FAF9F6" } })
+    .composite([{ input: panel, left: 0, top: 0 }, { input: photo, left: W - PHOTO_W, top: 0 }])
+    .jpeg({ quality: 84, mozjpeg: true })
     .toFile(OG_FILE);
 }
 

@@ -37,15 +37,24 @@ function siteMeta(siteUrl: string, isBuild: boolean): Plugin {
         );
       }
 
+      // Preload the hero photo: it sits under the cover and is the page's LCP image once opened.
+      const manifestPath = "src/generated/images.json";
+      const hero = existsSync(manifestPath)
+        ? (JSON.parse(readFileSync(manifestPath, "utf8")) as { hero?: { src: string; srcSet: string } }).hero
+        : undefined;
+      const heroPreload = hero
+        ? `<link rel="preload" as="image" href="${hero.src}" imagesrcset="${hero.srcSet}" imagesizes="(min-width: 1024px) 50vw, 100vw" fetchpriority="high" />`
+        : "";
+
       const values: Record<string, string> = {
         SITE_TITLE: content.meta.title,
         SITE_DESCRIPTION: content.meta.description,
         SITE_OG_DESCRIPTION: `${date} · ${content.meta.description}`,
         SITE_OG_IMAGE: `${siteUrl}/og.jpg?v=${version}`,
       };
-      return html.replace(/%(SITE_[A-Z_]+)%/g, (match, key: string) =>
-        key in values ? escapeHtml(values[key]!) : match,
-      );
+      return html
+        .replace(/%(SITE_[A-Z_]+)%/g, (match, key: string) => (key in values ? escapeHtml(values[key]!) : match))
+        .replace("<!-- %HERO_PRELOAD% -->", heroPreload);
     },
   };
 }
