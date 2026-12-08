@@ -45,7 +45,9 @@ into generic AI-looking design.
 2. **Photos:** put the originals in `assets/photos/` (see the README there) and run `npm run images`.
    This writes responsive WebP files to `public/images/`, `public/og.jpg` (WhatsApp preview with the
    couple's names), and `src/generated/images.json`. Until real photos exist, neutral placeholders are used.
-3. **Music:** save the song as `public/audio/song.mp3` (≤ 3 MB, e.g. 128 kbps). It starts when the guest
+3. **Music:** keep the original in `assets/audio/` (git-ignored) and save a compressed copy as
+   `public/audio/song.m4a` (≤ 3 MB). Both are git-ignored (the song is copyrighted), so the file has to
+   be provided to the deploy separately. Convert with e.g. `afconvert -f m4af -d aac -b 96000 -q 127 -s 0 assets/audio/<file>.mp3 public/audio/song.m4a`. It starts when the guest
    presses "Buka Undangan" and the floating button toggles it. If the file is missing, the button stays hidden.
 4. The `og:image` URL carries a content hash (`?v=…`), so a new `og.jpg` automatically busts WhatsApp's cache.
 

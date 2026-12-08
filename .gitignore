@@ -38,3 +38,8 @@ Thumbs.db
 assets/photos/**
 !assets/photos/README.md
 !assets/photos/CREDITS.md
+
+# Original (full-size) audio: the compressed file the site uses lives in public/audio
+assets/audio/**
+# Copyrighted song: kept local only, never pushed
+public/audio/**

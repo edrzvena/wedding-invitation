@@ -186,7 +186,7 @@ export const content = {
   },
 
   music: {
-    src: "/audio/song.mp3", // PLACEHOLDER: ≤ 3 MB mp3
+    src: "/audio/song.m4a", // AAC 96 kbps (≤ 3 MB); original lives in assets/audio/
   },
 };
 
