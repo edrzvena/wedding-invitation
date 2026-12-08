@@ -2,24 +2,31 @@ import { content, type EventInfo } from "../content";
 import { MapPin } from "../components/Icons";
 import { SectionTitle } from "../components/SectionTitle";
 import { googleCalendarUrl, icsDataUrl } from "../lib/calendar";
-import { formatDate, formatTimeRange } from "../lib/format";
+import { formatDate, formatTime } from "../lib/format";
 
+/**
+ * Set like the details card tucked into a printed invitation suite: the time is the largest thing
+ * on it, the venue is set in the display face, everything else stays quiet.
+ */
 function EventCard({ event }: { event: EventInfo }) {
   return (
-    <article className="rounded-[var(--radius-card)] bg-paper-shade p-7 lg:p-10">
-      <h3 className="font-display text-[2rem] leading-tight font-medium lg:text-[2.5rem]">{event.title}</h3>
+    <article className="flex flex-col rounded-[var(--radius-card)] bg-paper-shade p-7 lg:p-10">
+      <h3 className="text-lg font-medium lg:text-xl">{event.title}</h3>
 
-      <dl className="mt-6 space-y-4 text-base">
-        <div>
-          <dt className="sr-only">Tanggal</dt>
-          <dd className="font-medium">{formatDate(event.start)}</dd>
-          <dd className="text-ink-soft">{formatTimeRange(event.start, event.end)}</dd>
-        </div>
-        <div>
-          <dt className="sr-only">Tempat</dt>
-          <dd className="font-medium">{event.venue}</dd>
-          <dd className="leading-relaxed text-ink-soft">{event.address}</dd>
-        </div>
+      <dl className="mt-5 flex-1">
+        <dt className="sr-only">Waktu</dt>
+        <dd className="font-display text-[clamp(4.5rem,24vw,6rem)] leading-[0.9] tracking-[-0.02em] lg:text-[7.5rem]">
+          {formatTime(event.start)}
+        </dd>
+        <dd className="mt-3 text-base text-ink-soft">
+          sampai {formatTime(event.end)} {content.meta.timezoneLabel}
+        </dd>
+        <dt className="sr-only">Tanggal</dt>
+        <dd className="mt-1 text-base text-ink-soft">{formatDate(event.start)}</dd>
+
+        <dt className="sr-only">Tempat</dt>
+        <dd className="mt-8 font-display text-[1.75rem] leading-tight lg:mt-10 lg:text-[2rem]">{event.venue}</dd>
+        <dd className="mt-2 max-w-[40ch] text-base leading-relaxed text-ink-soft">{event.address}</dd>
       </dl>
 
       <a href={event.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-8 w-full sm:w-auto">

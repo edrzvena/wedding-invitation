@@ -6,6 +6,40 @@ import { SectionTitle } from "../components/SectionTitle";
 import { images } from "../lib/images";
 
 const photos = images.gallery;
+interface Slot {
+  className: string;
+  /** Rendered width on desktop, for `sizes`. */
+  size: string;
+}
+
+/**
+ * Desktop: photos go in rows of two at unequal widths, decided by their shape so nothing ends up
+ * oversized or postage-stamp small. Landscape beside portrait: the landscape one gets 7 columns and
+ * the portrait 4, bottoms aligned. Two of the same shape: 5 + 5, the second dropped lower, shifting
+ * left and right on alternate rows. A photo left on its own sits off-centre.
+ */
+function desktopSlots(): Slot[] {
+  const landscape = (i: number) => photos[i]!.width > photos[i]!.height;
+  const slots: Slot[] = [];
+  for (let i = 0, row = 0; i < photos.length; i += 2, row++) {
+    if (i + 1 >= photos.length) {
+      slots.push({ className: "lg:col-span-5 lg:col-start-4", size: "500px" });
+    } else if (landscape(i) && !landscape(i + 1)) {
+      slots.push({ className: "lg:col-span-7 lg:self-end", size: "700px" });
+      slots.push({ className: "lg:col-span-4 lg:col-start-9 lg:self-end", size: "400px" });
+    } else if (!landscape(i) && landscape(i + 1)) {
+      slots.push({ className: "lg:col-span-4 lg:self-end", size: "400px" });
+      slots.push({ className: "lg:col-span-7 lg:col-start-6 lg:self-end", size: "700px" });
+    } else {
+      const shift = row % 2 === 1;
+      slots.push({ className: `lg:col-span-5 ${shift ? "lg:col-start-1" : "lg:col-start-2"} lg:self-start`, size: "500px" });
+      slots.push({ className: `lg:col-span-5 ${shift ? "lg:col-start-7" : "lg:col-start-8"} lg:self-start lg:mt-32`, size: "500px" });
+    }
+  }
+  return slots;
+}
+
+const DESKTOP_SLOTS = desktopSlots();
 const alt = (i: number) => `Foto galeri ${i + 1} dari ${photos.length}`;
 
 function Lightbox({ index, onChange, onClose }: { index: number; onChange: (i: number) => void; onClose: () => void }) {
@@ -98,13 +132,15 @@ export function Gallery() {
         <SectionTitle id="gallery-title" title={content.gallery.title} />
       </div>
 
-      {/* Phones: every third photo runs full width, the rest sit in pairs.
-          Desktop: a 3-column masonry that keeps each photo's own proportions. */}
-      <ul className="mt-10 grid grid-cols-2 gap-1 px-1 lg:page lg:mt-14 lg:block lg:columns-3 lg:gap-3">
+      {/* Phones: every third photo runs full width at its own proportions, the rest sit in pairs.
+          Desktop: an editorial spread. Photos keep their own proportions and come in pairs of
+          unequal width (wide + narrow, then two offset mid-size), so no two rows look alike. */}
+      <ul className="mt-10 grid grid-cols-2 gap-1 px-1 lg:page lg:mt-16 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-24">
         {photos.map((photo, i) => {
           const wide = i % 3 === 0;
+          const slot = DESKTOP_SLOTS[i]!;
           return (
-            <li key={photo.src} className={`lg:mb-3 lg:break-inside-avoid ${wide ? "col-span-2" : ""}`}>
+            <li key={photo.src} className={`${wide ? "col-span-2" : ""} ${slot.className}`}>
               <button
                 type="button"
                 onClick={() => setOpen(i)}
@@ -114,8 +150,8 @@ export function Gallery() {
                 <Picture
                   image={photo}
                   alt=""
-                  sizes={wide ? "(min-width: 1024px) 380px, 100vw" : "(min-width: 1024px) 380px, 50vw"}
-                  className={`w-full object-cover transition-opacity duration-150 hover:opacity-90 lg:aspect-auto ${wide ? "aspect-[4/3]" : "aspect-[3/4]"}`}
+                  sizes={`(min-width: 1024px) ${slot.size}, ${wide ? "100vw" : "50vw"}`}
+                  className={`w-full object-cover transition-opacity duration-150 hover:opacity-90 lg:aspect-auto ${wide ? "aspect-auto" : "aspect-[3/4]"}`}
                 />
               </button>
             </li>
