@@ -5,5 +5,6 @@ import { content } from "../content";
  * opened a personal link, so the invitation keeps addressing them by name after the cover.
  */
 export function addressTo(text: string, guestName: string | null | undefined): string {
-  return guestName ? text.replaceAll(content.cover.fallbackGuest, guestName) : text;
+  // A replacer function, so "$" in a name is never read as a replacement pattern.
+  return guestName ? text.replaceAll(content.cover.fallbackGuest, () => guestName) : text;
 }

@@ -10,6 +10,9 @@
  *   assets/photos/gallery/*                        up to 12 gallery photos, sorted by file name
  *   assets/photos/story/1.*, 2.*, …                one photo per love-story moment in content.ts (optional)
  *
+ * Also writes the browser-tab icons from the couple's initials in src/content.ts
+ * (public/favicon.svg, favicon-32.png for browsers without SVG icons, apple-touch-icon.png).
+ *
  * Missing photos are replaced with neutral placeholders so the layout can be reviewed early.
  * Usage: npm run images
  */
@@ -144,6 +147,19 @@ async function writeOgImage(heroBuffer) {
     .toFile(OG_FILE);
 }
 
+/** Tab icon: the couple's initials in the display face, paper on ink, like the cover. */
+async function writeIcons() {
+  const initials = `${content.groom.nickname.trim()[0] ?? ""}&amp;${content.bride.nickname.trim()[0] ?? ""}`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1B2333"/><text x="32" y="42" text-anchor="middle" font-family="'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif" font-size="26" fill="#FAF9F6">${initials}</text></svg>\n`;
+  const PUBLIC = path.join(ROOT, "public");
+  await writeFile(path.join(PUBLIC, "favicon.svg"), svg);
+  // PNGs are rendered by librsvg with system fonts (Bodoni 72 ships with macOS, Georgia otherwise).
+  await sharp(Buffer.from(svg), { density: 300 }).resize(32, 32).png().toFile(path.join(PUBLIC, "favicon-32.png"));
+  // iOS home-screen icon: square, iOS rounds the corners itself.
+  const square = svg.replace('rx="12"', 'rx="0"');
+  await sharp(Buffer.from(square), { density: 600 }).resize(180, 180).png().toFile(path.join(PUBLIC, "apple-touch-icon.png"));
+}
+
 async function main() {
   await rm(OUT_DIR, { recursive: true, force: true });
   await mkdir(OUT_DIR, { recursive: true });
@@ -205,6 +221,9 @@ async function main() {
 
   await writeOgImage(heroBuffer);
   console.log("✓  public/og.jpg (1200×630)");
+
+  await writeIcons();
+  console.log("✓  public/favicon.svg, favicon-32.png, apple-touch-icon.png");
 
   await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + "\n");
   console.log(`✓  ${path.relative(ROOT, MANIFEST)}`);
