@@ -53,7 +53,7 @@ export default function App() {
         <Couple />
         {content.story.enabled && content.story.items.length > 0 && <Story />}
         <Countdown />
-        <Event />
+        <Event guestName={guest?.nama ?? null} />
         <Gallery />
         <Rsvp
           slug={slug}
@@ -66,7 +66,7 @@ export default function App() {
         <Wishes refreshKey={wishesKey} />
         {content.gifts.enabled && content.gifts.accounts.length > 0 && <Gifts />}
         <Interlude />
-        <Closing />
+        <Closing guestName={guest?.nama ?? null} />
       </main>
 
       {opened && music.available && <MusicToggle playing={music.playing} onToggle={music.toggle} />}
