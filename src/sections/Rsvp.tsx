@@ -11,6 +11,9 @@ interface RsvpProps {
   slug: string;
   guest: Guest | null;
   guestLoading: boolean;
+  /** The guest lookup failed (network/server), as opposed to an unknown slug. */
+  guestFailed: boolean;
+  onRetryGuest: () => void;
   /** Called after a successful submit; `withWish` tells the wishes list to refresh. */
   onSubmitted: (withWish: boolean) => void;
 }
@@ -52,7 +55,7 @@ function StatusCard({ status, onEdit }: { status: RsvpStatus; onEdit: () => void
   );
 }
 
-export function Rsvp({ index, slug, guest, guestLoading, onSubmitted }: RsvpProps) {
+export function Rsvp({ index, slug, guest, guestLoading, guestFailed, onRetryGuest, onSubmitted }: RsvpProps) {
   const ids = useId();
   const [form, setForm] = useState<FormState>({ nama: guest?.nama ?? "", hadir: "", jumlah: 1, ucapan: "", website: "" });
   const [errors, setErrors] = useState<Errors>({});
@@ -104,13 +107,34 @@ export function Rsvp({ index, slug, guest, guestLoading, onSubmitted }: RsvpProp
   const canRsvp = Boolean(guest) || content.rsvp.allowUnregistered;
   const remaining = MAX_WISH_LENGTH - form.ucapan.trim().length;
 
+  // Changing an answer starts from the previous one instead of an empty form.
+  const startEditing = () => {
+    if (lastStatus) {
+      setForm((f) => ({ ...f, hadir: lastStatus.hadir, jumlah: lastStatus.jumlah > 0 ? lastStatus.jumlah : 1 }));
+    }
+    setErrors({});
+    setServerError("");
+    setEditing(true);
+  };
+
   let body;
-  if (!canRsvp && guestLoading) {
+  if (!canRsvp && guestFailed) {
+    body = (
+      <div className="border-l-2 border-danger pl-5" role="alert">
+        <p className="text-[0.9375rem] leading-relaxed text-ink-muted">
+          Data undangan belum berhasil dimuat. Periksa koneksi internet kamu, lalu coba lagi.
+        </p>
+        <button type="button" onClick={onRetryGuest} disabled={guestLoading} className="link-underline mt-2 min-h-11 text-sm">
+          {guestLoading ? "Memuat…" : "Coba lagi"}
+        </button>
+      </div>
+    );
+  } else if (!canRsvp && guestLoading) {
     body = <p className="text-sm text-ink-muted">Memuat data undangan…</p>;
   } else if (!canRsvp) {
     body = <p className="border-l-2 border-accent pl-5 text-[0.9375rem] leading-relaxed text-ink-muted">{content.rsvp.unregisteredNotice}</p>;
   } else if (lastStatus && !editing) {
-    body = <StatusCard status={lastStatus} onEdit={() => setEditing(true)} />;
+    body = <StatusCard status={lastStatus} onEdit={startEditing} />;
   } else {
     body = (
       <form onSubmit={submit} noValidate className="space-y-9">

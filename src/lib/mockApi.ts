@@ -22,7 +22,7 @@ export const mockApi = {
   async guest(slug: string): Promise<ApiResult<Guest>> {
     await delay(600);
     const guest = guests[slug];
-    return guest ? { ok: true, ...guest } : { ok: false, error: "Tamu tidak ditemukan" };
+    return guest ? { ok: true, ...guest } : { ok: false, notFound: true, error: "Tamu tidak ditemukan" };
   },
 
   async wishes(page: number, size: number): Promise<ApiResult<WishesPage>> {

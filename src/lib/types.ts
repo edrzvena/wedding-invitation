@@ -35,4 +35,5 @@ export interface RsvpPayload {
   website: string;
 }
 
-export type ApiResult<T> = ({ ok: true } & T) | { ok: false; error: string };
+/** `notFound` distinguishes "this slug is not registered" from a server failure. */
+export type ApiResult<T> = ({ ok: true } & T) | { ok: false; error: string; notFound?: boolean };

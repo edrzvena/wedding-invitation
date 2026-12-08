@@ -1,5 +1,5 @@
 import { domAnimation, LazyMotion, MotionConfig } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { content } from "./content";
 import { MusicToggle } from "./components/MusicToggle";
 import { Couple } from "./sections/Couple";
@@ -42,7 +42,7 @@ function DesktopAside({ visible, guestName }: { visible: boolean; guestName: str
 }
 
 export default function App() {
-  const { slug, guest, loading } = useGuest();
+  const { slug, guest, loading, failed, retry } = useGuest();
   const [opened, setOpened] = useState(false);
   const [coverMounted, setCoverMounted] = useState(true);
   const [wishesKey, setWishesKey] = useState(0);
@@ -61,6 +61,8 @@ export default function App() {
     document.title = guest ? `${content.meta.title} · Untuk ${guest.nama}` : content.meta.title;
   }, [guest]);
 
+  const handleCoverClosed = useCallback(() => setCoverMounted(false), []);
+
   const handleOpen = () => {
     music.start(); // must run inside the click handler for mobile autoplay rules
     window.scrollTo(0, 0);
@@ -73,7 +75,7 @@ export default function App() {
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
-        {coverMounted && <Cover guestName={guest?.nama ?? null} onOpen={handleOpen} onClosed={() => setCoverMounted(false)} />}
+        {coverMounted && <Cover guestName={guest?.nama ?? null} onOpen={handleOpen} onClosed={handleCoverClosed} />}
 
         <DesktopAside visible={opened} guestName={guest?.nama ?? null} />
 
@@ -88,6 +90,8 @@ export default function App() {
             slug={slug}
             guest={guest}
             guestLoading={loading}
+            guestFailed={failed}
+            onRetryGuest={retry}
             onSubmitted={(withWish) => withWish && setWishesKey((k) => k + 1)}
           />
           <Wishes index={next()} refreshKey={wishesKey} />
