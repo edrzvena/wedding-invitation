@@ -28,16 +28,6 @@ export function Closing({ guestName }: { guestName: string | null }) {
         <Family person={content.groom} />
         <Family person={content.bride} />
       </div>
-      {content.closing.alsoInviting.enabled && content.closing.alsoInviting.names.length > 0 && (
-        <div className="mx-auto mt-12 max-w-2xl lg:mt-16">
-          <p className="text-sm text-paper/60">{content.closing.alsoInviting.title}</p>
-          <ul className="mt-3 space-y-1 text-base leading-relaxed text-paper/80">
-            {content.closing.alsoInviting.names.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
-        </div>
-      )}
       <p className="mt-12 text-sm text-paper/60">{formatDate(content.events[0]!.start)}</p>
     </footer>
   );

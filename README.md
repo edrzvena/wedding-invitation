@@ -42,7 +42,7 @@ into generic AI-looking design.
 
 1. **Text & event data:** edit `src/content.ts` (names, parents, dates, venues, quote, love story,
    gift accounts, copy). Optional parts (love story, programme, dress code, digital envelope, gift
-   address, extended family, live stream link) each have an `enabled` flag or can be left empty.
+   address, live stream link) each have an `enabled` flag or can be left empty.
    The page title and WhatsApp preview tags in `index.html` are filled from it automatically.
 2. **Photos:** put the originals in `assets/photos/` (see the README there) and run `npm run images`.
    This writes responsive WebP files to `public/images/`, `public/og.jpg` (WhatsApp preview with the

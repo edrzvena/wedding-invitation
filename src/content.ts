@@ -259,17 +259,6 @@ export const content = {
     signoff: "Kami yang berbahagia,",
     /** Shown under the couple's names; built from the parents in groom/bride. */
     familyPrefix: "Keluarga",
-    // PLACEHOLDER: extended family. Set enabled: false to hide.
-    alsoInviting: {
-      enabled: true,
-      title: "Turut mengundang",
-      names: [
-        "Keluarga besar Wijaya",
-        "Keluarga besar Hartono",
-        "Keluarga besar Bapak Antonius Gunawan",
-        "Keluarga besar Ibu Veronika Sutanto",
-      ],
-    },
   },
 
   music: {
